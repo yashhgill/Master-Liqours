@@ -285,7 +285,11 @@ async def update_product(
         for key, value in base_fields.items():
             setattr(product, key, value)
 
-        await _sync_flash_sale_from_discount(product, data, db)
+        # Only touch the flash sale when the request actually says something
+        # about the discount (the product form always does). Partial saves like
+        # the Image Tool's photo/description updates must not end a running sale.
+        if "discount_price" in data.model_fields_set:
+            await _sync_flash_sale_from_discount(product, data, db)
 
         await db.commit()
         await db.refresh(product)
