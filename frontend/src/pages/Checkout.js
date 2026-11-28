@@ -15,7 +15,7 @@ const tierName = (t) => TIER_DISPLAY[t?.toLowerCase()] || t || 'Regular';
 // keystroke, which made React remount the input and lose focus each character.
 const Field = ({ label, type = 'text', value, placeholder, onChange, error, rows }) => (
   <div>
-    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">{label} <span className="text-[#ff007f]">*</span></label>
+    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">{label} <span className="text-[#ff007f]">*</span></label>
     {rows ? (
       <textarea value={value} onChange={onChange} rows={rows} placeholder={placeholder}
         className={`input-dark resize-none ${error ? 'border-[#ff007f]' : ''}`} />
@@ -70,7 +70,7 @@ const Checkout = () => {
       setPromoValid(true);
       const saved = res.data.savings ?? res.data.discount_amount ?? 0;
       setPromoDiscount(saved);
-      setPromoMsg(res.data.message || ('Code applied — RM' + saved.toFixed(2) + ' off!'));
+      setPromoMsg(res.data.message || ('Code applied — RM' + saved.toFixed(2) + ' off'));
     } catch (e) {
       setPromoValid(false);
       setPromoDiscount(0);
@@ -125,27 +125,27 @@ const Checkout = () => {
         <div className="surface p-10 lg:p-14" style={{ borderColor: 'rgba(37,211,102,0.35)', boxShadow: '0 0 50px rgba(37,211,102,0.15)' }}>
           <FaCheckCircle size={56} className="text-[#39ff14] mx-auto mb-6" />
           <div className="eyebrow mb-3">Order Confirmed</div>
-          <h1 className="display-xl mb-4">Settle via WhatsApp boss!</h1>
+          <h1 className="display-xl mb-4">Confirm payment on WhatsApp</h1>
           <p className="text-white/60 mb-2">Order ID #{done.order_id.slice(0, 8).toUpperCase()}</p>
           <p className="text-white/40 text-sm mb-8">Shipping cost will be discussed with your staff.</p>
 
           <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 mb-8 text-left space-y-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.25em] text-white/40 mb-1">Customer</div>
+              <div className="text-xs tracking-[0.02em] text-white/40 mb-1">Customer</div>
               <div className="font-bold">{form.name}</div>
               <div className="text-sm text-white/50">{form.whatsapp}</div>
             </div>
             <div>
-              <div className="text-xs uppercase tracking-[0.25em] text-white/40 mb-1">Address</div>
+              <div className="text-xs tracking-[0.02em] text-white/40 mb-1">Address</div>
               <div className="text-sm text-white/70">{form.address}</div>
             </div>
             <div className="border-t border-white/10 pt-3">
-              <div className="text-xs uppercase tracking-[0.25em] text-white/40 mb-1">Product Total</div>
+              <div className="text-xs tracking-[0.02em] text-white/40 mb-1">Product Total</div>
               <div className="display-lg neon-pink-text">RM{Number(snapTotal).toFixed(2)}</div>
               <div className="text-xs text-white/40 mt-1">+ shipping (to be confirmed with staff)</div>
             </div>
             <div className="border-t border-white/10 pt-3">
-              <div className="text-xs uppercase tracking-[0.25em] text-white/40 mb-1">{done.staff_name ? "Your Assigned Staff" : "Handled By"}</div>
+              <div className="text-xs tracking-[0.02em] text-white/40 mb-1">{done.staff_name ? "Your Assigned Staff" : "Handled By"}</div>
               <div className="font-display text-xl neon-lime-text">{staffName}</div>
             </div>
           </div>
@@ -199,7 +199,7 @@ const Checkout = () => {
             <div className="mt-2 p-5 bg-[#0a0a0a] rounded-2xl border border-white/10 flex items-center gap-4">
               <FaTrophy className="text-[#ffd700]" size={20} />
               <div>
-                <div className="text-xs uppercase tracking-wider text-white/40">Your Tier</div>
+                <div className="text-xs tracking-[0.02em] text-white/40">Your Tier</div>
                 <div className="font-display text-xl uppercase">{user.tier} · {user.points}pts</div>
               </div>
               {benefits.discount > 0 && (
@@ -235,17 +235,17 @@ const Checkout = () => {
           </div>
 
           <div className="flex justify-between items-baseline mt-4 mb-6">
-            <span className="text-xs uppercase tracking-wider text-white/50">Products Total</span>
+            <span className="text-xs tracking-[0.02em] text-white/50">Products Total</span>
             <span className="display-lg neon-pink-text">RM{finalTotal.toFixed(2)}</span>
           </div>
 
           {/* Discount code */}
           <div className="mb-4">
-            <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Promo Code (optional)</label>
+            <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Promo Code (optional)</label>
             <div className="flex gap-2">
               <input type="text" className="input-dark flex-1 uppercase" placeholder="Enter code"
                 value={promoCode} onChange={e => setPromoCode(e.target.value.toUpperCase())} />
-              <button onClick={applyPromo} disabled={promoLoading} className="px-4 py-2 rounded-xl border border-white/15 text-white/60 hover:border-[#39ff14] hover:text-[#39ff14] text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50">
+              <button onClick={applyPromo} disabled={promoLoading} className="px-4 py-2 rounded-xl border border-white/15 text-white/60 hover:border-[#39ff14] hover:text-[#39ff14] text-xs font-bold tracking-[0.02em] transition-all disabled:opacity-50">
                 {promoLoading ? '...' : 'Apply'}
               </button>
             </div>

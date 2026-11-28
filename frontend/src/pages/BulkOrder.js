@@ -6,7 +6,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const Field = ({ label, type = 'text', value, placeholder, onChange, required, rows }) => (
   <div>
-    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">
+    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">
       {label} {required && <span className="text-[#ff007f]">*</span>}
     </label>
     {rows ? (
@@ -53,7 +53,7 @@ const BulkOrder = () => {
           <div style={{width:64,height:64,borderRadius:'50%',background:'rgba(57,255,20,0.12)',border:'1px solid rgba(57,255,20,0.3)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 24px'}}>
             <FaCheckCircle size={28} style={{color:'#39ff14'}} />
           </div>
-          <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:52,letterSpacing:'0.02em',marginBottom:12}}>Request Sent!</div>
+          <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:52,letterSpacing:'0.02em',marginBottom:12}}>Request sent</div>
           <p style={{color:'rgba(255,255,255,0.55)',lineHeight:1.7,marginBottom:32}}>
             We'll WhatsApp or email you shortly with carton/bulk pricing for your event. Our team usually responds within 2 hours boss.
           </p>

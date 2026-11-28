@@ -6,8 +6,7 @@ import {
   FaPlus, FaTrash, FaBolt, FaImage, FaBoxOpen, FaWineGlass,
   FaArrowUp, FaArrowDown, FaPen, FaFileCsv, FaDownload, FaSpinner,
   FaUsers, FaKey, FaCopy, FaWhatsapp, FaChartLine, FaTrophy, FaRandom, FaClock, FaToggleOff, FaTruck,
-  FaRobot, FaPaperPlane, FaTimes as FaXIcon, FaTag, FaEnvelope,
-} from 'react-icons/fa';
+  FaRobot, FaPaperPlane, FaTimes as FaXIcon, FaTag, FaEnvelope, FaWineBottle, FaPencilAlt } from 'react-icons/fa';
 import ImageUploader from '../components/ImageUploader';
 import { resolveImageUrl } from '../lib/imageUrl';
 import { PosterCountdown } from '../components/Festive';
@@ -101,7 +100,7 @@ const WarehouseStockTab = ({ API }) => {
       await axios.patch(`${API}/admin/warehouse-stock/${row.stock_id}`, { quantity: newQty },
         { withCredentials: true, headers: token ? { Authorization: `Bearer ${token}` } : {} });
       setStock(prev => prev.map(r => r.stock_id === row.stock_id ? { ...r, quantity: newQty } : r));
-      setMsg(`✅ ${row.product_name}: ${row.quantity} → ${newQty}`);
+      setMsg(`✓ ${row.product_name}: ${row.quantity} → ${newQty}`);
       setTimeout(() => setMsg(''), 3000);
       return true;
     } catch (e) {
@@ -141,7 +140,7 @@ const WarehouseStockTab = ({ API }) => {
     setCreatingWh(true);
     try {
       const r = await axios.post(`${API}/admin/warehouses?name=${encodeURIComponent(newWhName.trim())}`, {}, { withCredentials: true });
-      setNewWhName(''); setMsg('✅ Warehouse created!');
+      setNewWhName(''); setMsg('✓ Warehouse created');
       await loadWarehouses(); setSelectedWh(r.data.warehouse_id);
     } catch (e) { setMsg(`Failed: ${e.response?.data?.detail || e.message}`); }
     setCreatingWh(false); setTimeout(() => setMsg(''), 3000);
@@ -157,7 +156,7 @@ const WarehouseStockTab = ({ API }) => {
       );
       const added = { name: addForm.product_name, qty: addForm.quantity, total: r.data.total_quantity, time: new Date().toLocaleTimeString() };
       setRecentAdds(prev => [added, ...prev].slice(0, 5));
-      setMsg(`✅ ${addForm.quantity} × ${addForm.product_name} added!`);
+      setMsg(`✓ ${addForm.quantity} × ${addForm.product_name} added`);
       setAddForm({ product_id: '', product_name: '', product_search: '', quantity: '' });
       loadStock(selectedWh); // refresh the stock table
     } catch (e) { setMsg(`Failed: ${e.response?.data?.detail || e.message}`); }
@@ -184,7 +183,7 @@ const WarehouseStockTab = ({ API }) => {
               background: selectedWh === w.warehouse_id ? '#ff007f' : 'rgba(255,255,255,0.04)',
               borderColor: selectedWh === w.warehouse_id ? '#ff007f' : 'rgba(255,255,255,0.12)',
               color: selectedWh === w.warehouse_id ? '#fff' : 'rgba(255,255,255,0.5)' }}>
-            🏪 {w.name}
+            {w.name}
           </button>
         ))}
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 'auto' }}>
@@ -212,7 +211,7 @@ const WarehouseStockTab = ({ API }) => {
 
             {/* Product search */}
             <div style={{ position: 'relative', marginBottom: 16 }}>
-              <label style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'block', marginBottom: 8 }}>
+              <label style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.02em', display: 'block', marginBottom: 8 }}>
                 Search bottle
               </label>
               <input
@@ -245,7 +244,7 @@ const WarehouseStockTab = ({ API }) => {
             {/* Selected product pill */}
             {addForm.product_id && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, background: 'rgba(255,0,127,0.08)', border: '1px solid rgba(255,0,127,0.2)', borderRadius: 10, padding: '8px 14px' }}>
-                <span style={{ color: '#ff007f', fontSize: 18 }}>🍾</span>
+                <FaWineBottle style={{ color: '#ff007f' }} size={14} />
                 <span style={{ color: '#fff', fontSize: 13, fontWeight: 600, flex: 1 }}>{addForm.product_name}</span>
                 <button onClick={() => setAddForm(f => ({ ...f, product_id: '', product_name: '', product_search: '' }))}
                   style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.3)', cursor: 'pointer', fontSize: 16, lineHeight: 1 }}>×</button>
@@ -270,7 +269,7 @@ const WarehouseStockTab = ({ API }) => {
             </div>
 
             {msg && (
-              <div style={{ marginTop: 12, fontSize: 13, color: msg.startsWith('✅') ? '#39ff14' : '#ff6b6b', fontWeight: 600 }}>
+              <div style={{ marginTop: 12, fontSize: 13, color: msg.startsWith('✓') ? '#39ff14' : '#ff6b6b', fontWeight: 600 }}>
                 {msg}
               </div>
             )}
@@ -279,7 +278,7 @@ const WarehouseStockTab = ({ API }) => {
           {/* Recent additions log */}
           {recentAdds.length > 0 && (
             <div style={{ background: '#0d0d0d', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 16, padding: '16px 20px' }}>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Added this session</p>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.02em', marginBottom: 10 }}>Added this session</p>
               {recentAdds.map((a, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 0', borderBottom: i < recentAdds.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
                   <span style={{ color: '#fff', fontSize: 13 }}>{a.name}</span>
@@ -295,7 +294,7 @@ const WarehouseStockTab = ({ API }) => {
           {/* Current stock in this warehouse */}
           <div style={{ background: '#0d0d0d', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 20, overflow: 'hidden' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.02em', margin: 0 }}>
                 Current Pool — {loadingStock ? '...' : `${stock.length} products`}
               </p>
               <button onClick={() => loadStock(selectedWh)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.25)', cursor: 'pointer', fontSize: 11, padding: '2px 8px' }}>↻ Refresh</button>
@@ -310,7 +309,7 @@ const WarehouseStockTab = ({ API }) => {
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                       {['Product', 'Qty', 'Status', ''].map(h => (
-                        <th key={h} style={{ textAlign: h === 'Product' ? 'left' : 'right', padding: '8px 16px', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.25)', fontWeight: 700 }}>{h}</th>
+                        <th key={h} style={{ textAlign: h === 'Product' ? 'left' : 'right', padding: '8px 16px', fontSize: 10, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.25)', fontWeight: 700 }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -368,7 +367,7 @@ const WarehouseStockTab = ({ API }) => {
                               style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.2)', cursor: 'pointer', fontSize: 11, padding: 4 }}
                               onMouseEnter={e => e.currentTarget.style.color = '#00f0ff'}
                               onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.2)'}
-                              title="Type an exact quantity">✏️</button>
+                              title="Type an exact quantity"><FaPencilAlt size={11} /></button>
                           </td>
                         </tr>
                       );
@@ -393,7 +392,7 @@ const WarehouseStockTab = ({ API }) => {
 // ── Supplier Tab ──────────────────────────────────────────────────────────────
 const NewsletterTab = ({ API, active }) => {
   const [count, setCount] = useState(null);
-  const [subject, setSubject] = useState('We just launched! 🥃');
+  const [subject, setSubject] = useState('New at Masterliqours');
   const [heading, setHeading] = useState('WE JUST LAUNCHED');
   const [imageUrl, setImageUrl] = useState('');
   const [body, setBody] = useState(
@@ -424,13 +423,13 @@ const NewsletterTab = ({ API, active }) => {
         ...(isTest ? { test_email: testEmail } : {}),
       };
       const r = await axios.post(`${API}/newsletter/broadcast`, payload, { withCredentials: true });
-      setResult(r.data.message || 'Sent!');
+      setResult(r.data.message || 'Sent');
     } catch (e) {
       setResult(e.response?.data?.detail || 'Send failed');
     } finally { setSending(false); }
   };
 
-  const lbl = { fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 6, marginTop: 16 };
+  const lbl = { fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 6, marginTop: 16 };
   const inp = { width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '11px 14px', color: '#fff', fontSize: 14, outline: 'none' };
 
   return (
@@ -474,7 +473,7 @@ const NewsletterTab = ({ API, active }) => {
           <label style={{ ...lbl, marginTop: 16 }}>2 · Send to everyone</label>
           <button onClick={() => send(false)} disabled={sending || !count}
             style={{ width: '100%', padding: '13px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg,#ff007f,#c8005a)', color: '#fff', fontWeight: 800, fontSize: 14, letterSpacing: '0.05em', cursor: 'pointer', boxShadow: '0 0 20px rgba(255,0,127,0.3)' }}>
-            {sending ? 'Sending…' : `📣 Blast to ${count ?? 0} subscribers`}
+            {sending ? 'Sending…' : `Send to ${count ?? 0} subscribers`}
           </button>
         </div>
 
@@ -538,7 +537,7 @@ const SupplierTab = ({ API, active }) => {
       await axios.patch(`${API}/admin/suppliers/${supplierId}/products/${sp.sp_id}`,
         { quantity: 0 }, { withCredentials: true }
       ).catch(() => {}); // non-critical if endpoint doesn't exist yet
-      toast(`✅ ${sp.stock_qty} × ${sp.product_name} received into warehouse!`, 'success');
+      toast(`${sp.stock_qty} × ${sp.product_name} received into the warehouse`, 'success');
       await load();
     } catch (e) { toast(e.response?.data?.detail || 'Failed to receive stock', 'error'); }
     finally { setReceivingId(null); }
@@ -700,7 +699,7 @@ const SupplierTab = ({ API, active }) => {
             {/* Add product form */}
             {addingProduct === selectedSupplier.supplier_id && (
               <div className="bg-black/40 border border-[#ff007f]/30 rounded-xl p-4 mb-5">
-                <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.3em',textTransform:'uppercase',color:'#ff007f',marginBottom:12}}>Link Product from Catalog</div>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:'#ff007f',marginBottom:12}}>Link Product from Catalog</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                   <div className="sm:col-span-2">
                     <input className="input-dark mb-2" placeholder={`Search from ${allProducts.length} products in catalog...`} value={productSearch} onChange={e=>setProductSearch(e.target.value)} />
@@ -714,15 +713,15 @@ const SupplierTab = ({ API, active }) => {
                     {!productSearch && allProducts.length===0 && <div style={{fontSize:11,color:'rgba(255,255,255,0.35)',marginTop:4}}>Loading product catalog...</div>}
                   </div>
                   <div>
-                    <label style={{fontSize:10,textTransform:'uppercase',letterSpacing:'0.2em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Cost Price (RM)</label>
+                    <label style={{fontSize:10,letterSpacing: '0.02em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Cost Price (RM)</label>
                     <input type="number" min="0" step="0.01" className="input-dark" placeholder="0.00" value={productForm.cost_price} onChange={e=>setProductForm({...productForm,cost_price:e.target.value})} />
                   </div>
                   <div>
-                    <label style={{fontSize:10,textTransform:'uppercase',letterSpacing:'0.2em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Selling Price (RM)</label>
+                    <label style={{fontSize:10,letterSpacing: '0.02em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Selling Price (RM)</label>
                     <input type="number" min="0" step="0.01" className="input-dark" placeholder="0.00" value={productForm.selling_price} onChange={e=>setProductForm({...productForm,selling_price:e.target.value})} />
                   </div>
                   <div>
-                    <label style={{fontSize:10,textTransform:'uppercase',letterSpacing:'0.2em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Expected Qty (incoming)</label>
+                    <label style={{fontSize:10,letterSpacing: '0.02em',color:'rgba(255,255,255,0.4)',display:'block',marginBottom:4}}>Expected Qty (incoming)</label>
                     <input type="number" min="0" className="input-dark" placeholder="0" value={productForm.stock_qty} onChange={e=>setProductForm({...productForm,stock_qty:e.target.value})} />
                   </div>
                   <div className="flex items-end">
@@ -733,7 +732,7 @@ const SupplierTab = ({ API, active }) => {
             )}
 
             {/* Products table */}
-            <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.3em',textTransform:'uppercase',color:'rgba(255,255,255,0.4)',marginBottom:12}}>Products from this supplier ({selectedSupplier.products?.length||0})</div>
+            <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:'rgba(255,255,255,0.4)',marginBottom:12}}>Products from this supplier ({selectedSupplier.products?.length||0})</div>
             {(!selectedSupplier.products || selectedSupplier.products.length === 0) ? (
               <div style={{textAlign:'center',padding:'40px 20px',color:'rgba(255,255,255,0.25)',border:'1px dashed rgba(255,255,255,0.1)',borderRadius:12,fontSize:13}}>
                 No products linked yet. Click "Add Product" to link from your {allProducts.length||'product'} catalog.
@@ -744,7 +743,7 @@ const SupplierTab = ({ API, active }) => {
                   <thead>
                     <tr style={{borderBottom:'1px solid rgba(255,255,255,0.08)'}}>
                       {['Product','Cat','Cost','Sell','Margin','Qty',''].map(h=>(
-                        <th key={h} style={{textAlign:h===''||h==='Cost'||h==='Sell'||h==='Margin'||h==='Qty'?'right':'left',padding:'8px 8px 8px 0',fontSize:10,textTransform:'uppercase',letterSpacing:'0.15em',color:'rgba(255,255,255,0.3)',fontWeight:700,whiteSpace:'nowrap'}}>{h}</th>
+                        <th key={h} style={{textAlign:h===''||h==='Cost'||h==='Sell'||h==='Margin'||h==='Qty'?'right':'left',padding:'8px 8px 8px 0',fontSize:10,letterSpacing: '0.02em',color:'rgba(255,255,255,0.3)',fontWeight:700,whiteSpace:'nowrap'}}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -768,7 +767,7 @@ const SupplierTab = ({ API, active }) => {
                               disabled={receivingId === sp.sp_id}
                               style={{marginRight:8,padding:'4px 10px',background:'rgba(57,255,20,0.15)',border:'1px solid rgba(57,255,20,0.4)',borderRadius:6,color:'#39ff14',fontSize:11,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap'}}
                               title="Push this qty into JOJO warehouse">
-                              {receivingId === sp.sp_id ? '...' : '📦 Receive'}
+                              {receivingId === sp.sp_id ? '...' : 'Receive'}
                             </button>
                           )}
                           <button onClick={()=>delProduct(selectedSupplier.supplier_id,sp.sp_id)} style={{color:'rgba(255,255,255,0.25)',background:'none',border:'none',cursor:'pointer',padding:4}} onMouseEnter={e=>e.currentTarget.style.color='#ff007f'} onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,0.25)'}>
@@ -1277,17 +1276,17 @@ const SuperAdminDashboard = () => {
 
       {/* Header */}
       <div style={{marginBottom:28}}>
-        <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.4em',textTransform:'uppercase',color:'rgba(255,215,0,0.7)',marginBottom:10,display:'flex',alignItems:'center',gap:10}}>
-          <span style={{width:20,height:1,background:'#ffd700',display:'inline-block'}} /> Super Admin Console
+        <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:'rgba(255,215,0,0.7)',marginBottom:10,display:'flex',alignItems:'center',gap:10}}>
+          <span style={{width:20,height:1,background:'#ffd700',display:'inline-block'}} /> Admin
         </div>
         <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(36px,5vw,64px)',letterSpacing:'0.02em',lineHeight:1,marginBottom:8}}>
-          Manage <span style={{color:'#ff007f',textShadow:'0 0 30px rgba(255,0,127,0.4)'}}>Everything</span>
+          Masterliqours <span style={{color:'#ff007f'}}>admin</span>
         </h1>
-        <p style={{color:'rgba(255,255,255,0.4)',fontSize:14}}>Welcome {user?.name}. Drag-drop images, bulk import via CSV, edit anything boss.</p>
+        <p style={{color:'rgba(255,255,255,0.55)',fontSize:14}}>{new Date().toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · signed in as {user?.name}</p>
         <div style={{marginTop:12}}>
           <Link to="/admin/image-tool"
-            style={{display:'inline-flex',alignItems:'center',gap:8,padding:'8px 18px',background:'linear-gradient(135deg,#ff007f,#c8005a)',borderRadius:50,fontWeight:800,fontSize:13,color:'#fff',textDecoration:'none',boxShadow:'0 0 20px rgba(255,0,127,0.3)',letterSpacing:'0.05em'}}>
-            🖼️ IMAGE TOOL — Process &amp; upload bottle photos
+            style={{display:'inline-flex',alignItems:'center',gap:8,padding:'8px 16px',background:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.12)',borderRadius:10,fontWeight:600,fontSize:13,color:'#fff',textDecoration:'none'}}>
+            <FaImage size={13} /> Image tool: process and upload bottle photos
           </Link>
         </div>
       </div>
@@ -1318,7 +1317,7 @@ const SuperAdminDashboard = () => {
                   whiteSpace: 'nowrap', flexShrink: 0,
                 }}>
                 <Icon size={13} style={{ color: active ? '#ff007f' : 'rgba(255,255,255,0.35)', flexShrink: 0 }} />
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.05em', color: active ? '#fff' : 'rgba(255,255,255,0.5)', textTransform: 'uppercase' }}>{t.label}</span>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.02em', color: active ? '#fff' : 'rgba(255,255,255,0.5)' }}>{t.label}</span>
               </button>
             );
           })}
@@ -1333,7 +1332,7 @@ const SuperAdminDashboard = () => {
               border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
             }}>
             <FaRobot size={13} style={{ color: showAI ? '#ff007f' : 'rgba(255,255,255,0.35)' }} />
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.05em', color: showAI ? '#fff' : 'rgba(255,255,255,0.5)', textTransform: 'uppercase' }}>AI Chat</span>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.02em', color: showAI ? '#fff' : 'rgba(255,255,255,0.5)' }}>AI Chat</span>
           </button>
         </div>
 
@@ -1388,7 +1387,7 @@ const SuperAdminDashboard = () => {
 
           {csvResult && (
             <div className={`mb-6 px-5 py-4 rounded-2xl border ${csvResult.error ? 'border-[#ff007f]/40 bg-[#ff007f]/10 text-[#ff007f]' : 'border-[#39ff14]/40 bg-[#39ff14]/10 text-[#39ff14]'}`} data-testid="csv-result">
-              {csvResult.error ? `❌ ${csvResult.error}` : `✓ Created ${csvResult.created} · Skipped ${csvResult.skipped}${csvResult.errors?.length ? ` · ${csvResult.errors.length} errors` : ''}`}
+              {csvResult.error ? `Error: ${csvResult.error}` : `✓ Created ${csvResult.created} · Skipped ${csvResult.skipped}${csvResult.errors?.length ? ` · ${csvResult.errors.length} errors` : ''}`}
             </div>
           )}
 
@@ -1436,7 +1435,7 @@ const SuperAdminDashboard = () => {
             </label>
             {selectedProducts.length > 0 && (
               <button onClick={bulkDeleteProducts} disabled={bulkDeleting}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff007f] text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50">
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff007f] text-white text-xs font-bold tracking-[0.02em] hover:brightness-110 transition-all disabled:opacity-50">
                 <FaTrash size={11} /> {bulkDeleting ? 'Deleting...' : `Delete ${selectedProducts.length}`}
               </button>
             )}
@@ -1453,16 +1452,16 @@ const SuperAdminDashboard = () => {
               />
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Name</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Name</label>
                   <input value={productForm.name} onChange={(e) => setProductForm({ ...productForm, name: e.target.value })} className="input-dark" data-testid="product-form-name" placeholder="e.g. Chardonnay White Wine" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Price (RM)</label>
+                    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Price (RM)</label>
                     <input type="number" step="0.01" value={productForm.price} onChange={(e) => setProductForm({ ...productForm, price: e.target.value })} className="input-dark" data-testid="product-form-price" placeholder="0.00" />
                   </div>
                   <div>
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Category</label>
+                    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Category</label>
                     <select value={productForm.category} onChange={(e) => setProductForm({ ...productForm, category: e.target.value })} className="input-dark" data-testid="product-form-category">
                       <option value="">Pick one</option>
                       {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -1470,16 +1469,16 @@ const SuperAdminDashboard = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Description</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Description</label>
                   <textarea rows={4} value={productForm.description} onChange={(e) => setProductForm({ ...productForm, description: e.target.value })} className="input-dark resize-none" placeholder="What makes this bottle special?" />
                 </div>
                 {/* Discount / Flash Sale section */}
                 <div className="bg-[#ff007f08] border border-[#ff007f20] rounded-2xl p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#ff007f] font-bold">
+                  <div className="flex items-center gap-2 text-xs tracking-[0.02em] text-[#ff007f] font-bold">
                     <FaBolt size={12} /> Discount → Auto Flash Sale
                   </div>
                   <div>
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Discounted Price (RM) — leave blank for no discount</label>
+                    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Discounted Price (RM) — leave blank for no discount</label>
                     <input type="number" step="0.01" value={productForm.discount_price}
                       onChange={(e) => setProductForm({ ...productForm, discount_price: e.target.value })}
                       className="input-dark" placeholder={`e.g. ${(parseFloat(productForm.price || 0) * 0.8).toFixed(2)}`} data-testid="product-form-discount-price" />
@@ -1491,7 +1490,7 @@ const SuperAdminDashboard = () => {
                   </div>
                   {productForm.discount_price && (
                     <div>
-                      <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Sale Duration</label>
+                      <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Sale Duration</label>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
                           <input type="number" min="0" value={productForm.discount_days}
@@ -1557,7 +1556,7 @@ const SuperAdminDashboard = () => {
                 </div>
                 <div className="flex-1 min-w-0 cursor-pointer" onClick={() => editProduct(p)} title="Click to edit">
                   <div className="font-display text-base sm:text-lg uppercase truncate">{p.name}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/40 flex items-center gap-2 truncate">
+                  <div className="text-[10px] tracking-[0.02em] text-white/40 flex items-center gap-2 truncate">
                     {p.category}
                     {p.is_preorder
                       ? <span className="px-2 py-0.5 rounded-full border border-[#ffd700] text-[#ffd700] font-bold">Pre-order</span>
@@ -1643,7 +1642,7 @@ const SuperAdminDashboard = () => {
                 </label>
                 {bannerForm.background_image && (
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-white/60 mb-2">Live preview (exactly how the homepage shows it)</div>
+                    <div className="text-xs font-bold tracking-[0.02em] text-white/60 mb-2">Live preview (exactly how the homepage shows it)</div>
                     <div className="relative w-full rounded-2xl overflow-hidden ring-1 ring-white/10 bg-black" style={{ aspectRatio: '3 / 1' }}>
                       <img src={resolveImageUrl(bannerForm.background_image)} alt="" className="absolute inset-0 w-full h-full object-cover" />
                       {bannerForm.countdown_to && <PosterCountdown to={fromMytInput(bannerForm.countdown_to)} />}
@@ -1652,7 +1651,7 @@ const SuperAdminDashboard = () => {
                   </div>
                 )}
                 <div className="rounded-xl border border-white/10 p-3 space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-white/60">Schedule (Malaysia time, optional)</div>
+                  <div className="text-xs font-bold tracking-[0.02em] text-white/60">Schedule (Malaysia time, optional)</div>
                   <div className="grid sm:grid-cols-2 gap-3">
                     <label className="text-xs text-white/50">Show from
                       <input type="datetime-local" value={bannerForm.starts_at} onChange={(e) => setBannerForm({ ...bannerForm, starts_at: e.target.value })} className="input-dark mt-1" />
@@ -1692,7 +1691,7 @@ const SuperAdminDashboard = () => {
                 </div>
                 <div className="flex flex-col sm:flex-row gap-1.5 sm:gap-2 shrink-0">
                   <a href={previewUrl(b)} target="_blank" rel="noopener noreferrer" title="Preview on the homepage"
-                    className="h-8 sm:h-9 px-3 rounded-full border border-white/10 hover:border-[#39ff14] hover:text-[#39ff14] flex items-center justify-center text-[11px] font-bold uppercase tracking-wider">Preview</a>
+                    className="h-8 sm:h-9 px-3 rounded-full border border-white/10 hover:border-[#39ff14] hover:text-[#39ff14] flex items-center justify-center text-[11px] font-bold tracking-[0.02em]">Preview</a>
                   <button onClick={() => editBanner(b)} className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/10 hover:border-[#00f0ff] hover:text-[#00f0ff] flex items-center justify-center"><FaPen size={11} /></button>
                   <button onClick={() => delBanner(b.banner_id)} className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/10 hover:border-[#ff007f] hover:text-[#ff007f] flex items-center justify-center"><FaTrash size={11} /></button>
                 </div>
@@ -1719,15 +1718,15 @@ const SuperAdminDashboard = () => {
                 {catalog.map((p) => <option key={p.product_id} value={p.product_id}>{p.name} — RM{p.price}</option>)}
               </select>
               <div>
-                <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Discount %</label>
+                <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Discount %</label>
                 <input type="number" min="1" max="90" value={flashForm.discount_percentage} onChange={(e) => setFlashForm({ ...flashForm, discount_percentage: parseFloat(e.target.value || '0') })} className="input-dark" />
               </div>
               <div>
-                <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Start ({Intl.DateTimeFormat().resolvedOptions().timeZone})</label>
+                <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Start ({Intl.DateTimeFormat().resolvedOptions().timeZone})</label>
                 <input type="datetime-local" value={flashForm.start_time} onChange={(e) => setFlashForm({ ...flashForm, start_time: e.target.value })} className="input-dark" />
               </div>
               <div>
-                <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">End ({Intl.DateTimeFormat().resolvedOptions().timeZone})</label>
+                <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">End ({Intl.DateTimeFormat().resolvedOptions().timeZone})</label>
                 <input type="datetime-local" value={flashForm.end_time} onChange={(e) => setFlashForm({ ...flashForm, end_time: e.target.value })} className="input-dark" />
               </div>
               {flashForm.start_time && flashForm.end_time && (
@@ -1782,7 +1781,7 @@ const SuperAdminDashboard = () => {
               <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 mb-6 space-y-4">
                 <h3 className="font-display text-xl">{editingDrop ? 'Edit Drop' : 'New Drop'}</h3>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Product <span className="text-[#ff007f]">*</span></label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Product <span className="text-[#ff007f]">*</span></label>
                   <select className="input-dark" value={dropForm.product_id} onChange={e => setDropForm(f => ({...f, product_id: e.target.value}))}>
                     <option value="">Select product</option>
                     {catalog.filter(p => p.is_active !== false).map(p => <option key={p.product_id} value={p.product_id}>{p.name} — RM{p.price}</option>)}
@@ -1790,12 +1789,12 @@ const SuperAdminDashboard = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Discount %</label>
+                    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Discount %</label>
                     <input type="number" min="1" max="90" className="input-dark" value={dropForm.discount_pct}
                       onChange={e => setDropForm(f => ({...f, discount_pct: parseInt(e.target.value)||10}))} />
                   </div>
                   <div>
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Label</label>
+                    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Label</label>
                     <input className="input-dark" value={dropForm.label}
                       onChange={e => setDropForm(f => ({...f, label: e.target.value}))} />
                   </div>
@@ -1815,7 +1814,7 @@ const SuperAdminDashboard = () => {
             )}
 
             {mysteryDrops.length === 0 ? (
-              <div className="text-center py-10 text-white/40">No mystery drops yet. Create your first one!</div>
+              <div className="text-center py-10 text-white/40">No mystery drops yet</div>
             ) : (
               <div className="space-y-3">
                 {mysteryDrops.map(drop => (
@@ -1877,31 +1876,31 @@ const SuperAdminDashboard = () => {
               <h3 className="font-display text-xl">{editingDiscount ? 'Edit Code' : 'New Code'}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Code *</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Code *</label>
                   <input value={discountForm.code} onChange={(e) => setDiscountForm({ ...discountForm, code: e.target.value.toUpperCase() })}
                     className="input-dark" placeholder="e.g. NEWBRO" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Type</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Type</label>
                   <select value={discountForm.discount_type} onChange={(e) => setDiscountForm({ ...discountForm, discount_type: e.target.value })} className="input-dark">
                     <option value="percentage">Percentage (%)</option>
                     <option value="fixed">Fixed (RM)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">
                     {discountForm.discount_type === 'percentage' ? 'Discount %' : 'Discount (RM)'}
                   </label>
                   <input type="number" min="0" step="0.01" value={discountForm.discount_value}
                     onChange={(e) => setDiscountForm({ ...discountForm, discount_value: e.target.value })} className="input-dark" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Min Order (RM)</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Min Order (RM)</label>
                   <input type="number" min="0" step="0.01" value={discountForm.min_order_value}
                     onChange={(e) => setDiscountForm({ ...discountForm, min_order_value: e.target.value })} className="input-dark" placeholder="0 = no minimum" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Max Uses (blank = unlimited)</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Max Uses (blank = unlimited)</label>
                   <input type="number" min="0" value={discountForm.max_uses}
                     onChange={(e) => setDiscountForm({ ...discountForm, max_uses: e.target.value })} className="input-dark" placeholder="Unlimited" />
                 </div>
@@ -2009,7 +2008,7 @@ const SuperAdminDashboard = () => {
                   <input placeholder="Subtitle (Striding Man)" value={brandForm.subtitle} onChange={(e) => setBrandForm({ ...brandForm, subtitle: e.target.value })} className="input-dark" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Background Color</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Background Color</label>
                   <div className="flex gap-3 items-center">
                     <input type="color" value={brandForm.color_hex} onChange={(e) => setBrandForm({ ...brandForm, color_hex: e.target.value })} className="w-14 h-14 rounded-xl bg-transparent border border-white/10 cursor-pointer" />
                     <input value={brandForm.color_hex} onChange={(e) => setBrandForm({ ...brandForm, color_hex: e.target.value })} className="input-dark flex-1" />
@@ -2017,7 +2016,7 @@ const SuperAdminDashboard = () => {
                 </div>
                 <input placeholder="Search term (default = name)" value={brandForm.search_term} onChange={(e) => setBrandForm({ ...brandForm, search_term: e.target.value })} className="input-dark" />
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Display Order</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Display Order</label>
                   <input type="number" value={brandForm.order_position} onChange={(e) => setBrandForm({ ...brandForm, order_position: parseInt(e.target.value || '0') })} className="input-dark" />
                 </div>
                 <label className="flex items-center gap-2 text-sm">
@@ -2039,7 +2038,7 @@ const SuperAdminDashboard = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="font-display text-lg uppercase truncate">{b.name}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-white/40 truncate">{b.subtitle || '—'} · pos {b.order_position}</div>
+                  <div className="text-[10px] tracking-[0.02em] text-white/40 truncate">{b.subtitle || '—'} · pos {b.order_position}</div>
                   <div className={`text-[10px] uppercase font-bold ${b.is_active ? 'text-[#39ff14]' : 'text-white/30'}`}>{b.is_active ? 'Active' : 'Hidden'}</div>
                 </div>
                 <div className="flex flex-col gap-1">
@@ -2062,7 +2061,7 @@ const SuperAdminDashboard = () => {
             <p className="text-xs text-white/50 mb-4">Used for pre-order "Contact Boss" links. Customers never see the number — only a "Contact Boss" button that opens WhatsApp to it.</p>
             <div className="flex flex-wrap items-end gap-3">
               <div className="flex-1 min-w-[200px]">
-                <label className="text-[10px] uppercase tracking-wider text-white/40">WhatsApp number (with country code)</label>
+                <label className="text-[10px] tracking-[0.02em] text-white/40">WhatsApp number (with country code)</label>
                 <input value={bossWaInput} onChange={e => setBossWaInput(e.target.value)}
                   placeholder="e.g. 60123456789"
                   className="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-[#ff007f]" />
@@ -2094,14 +2093,14 @@ const SuperAdminDashboard = () => {
                   <h3 className="display-md mb-3">{staffSecret.name}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                     <div className="bg-black/40 rounded-xl p-3">
-                      <div className="text-[10px] uppercase tracking-wider text-white/40 mb-1">Email</div>
+                      <div className="text-[10px] tracking-[0.02em] text-white/40 mb-1">Email</div>
                       <div className="flex items-center justify-between gap-2">
                         <code className="text-[#00f0ff] truncate">{staffSecret.email}</code>
                         <button onClick={() => copyToClipboard(staffSecret.email)} className="text-white/40 hover:text-white shrink-0"><FaCopy size={12} /></button>
                       </div>
                     </div>
                     <div className="bg-black/40 rounded-xl p-3">
-                      <div className="text-[10px] uppercase tracking-wider text-white/40 mb-1">Temp Password</div>
+                      <div className="text-[10px] tracking-[0.02em] text-white/40 mb-1">Temp Password</div>
                       <div className="flex items-center justify-between gap-2">
                         <code className="text-[#ff007f] truncate font-bold">{staffSecret.password}</code>
                         <button onClick={() => copyToClipboard(staffSecret.password)} className="text-white/40 hover:text-white shrink-0" data-testid="staff-copy-password"><FaCopy size={12} /></button>
@@ -2109,7 +2108,7 @@ const SuperAdminDashboard = () => {
                     </div>
                     {staffSecret.referral && (
                       <div className="bg-black/40 rounded-xl p-3 md:col-span-2">
-                        <div className="text-[10px] uppercase tracking-wider text-white/40 mb-1">Referral Code</div>
+                        <div className="text-[10px] tracking-[0.02em] text-white/40 mb-1">Referral Code</div>
                         <div className="flex items-center justify-between gap-2">
                           <code className="text-[#ffd700] font-bold">{staffSecret.referral}</code>
                           <button onClick={() => copyToClipboard(staffSecret.referral)} className="text-white/40 hover:text-white shrink-0"><FaCopy size={12} /></button>
@@ -2128,23 +2127,23 @@ const SuperAdminDashboard = () => {
             <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 mb-6 space-y-3" data-testid="admin-staff-form">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Name</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Name</label>
                   <input value={staffForm.name} onChange={(e) => setStaffForm({ ...staffForm, name: e.target.value })} className="input-dark" placeholder="e.g. Sam" data-testid="staff-form-name" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Email {editingStaff && <span className="text-white/30 normal-case">(locked)</span>}</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Email {editingStaff && <span className="text-white/30 normal-case">(locked)</span>}</label>
                   <input type="email" value={staffForm.email} onChange={(e) => setStaffForm({ ...staffForm, email: e.target.value })} disabled={!!editingStaff} className="input-dark disabled:opacity-50" placeholder="sam@masterliqours.my" data-testid="staff-form-email" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">WhatsApp Number</label>
+                  <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">WhatsApp Number</label>
                   <input value={staffForm.whatsapp_number} onChange={(e) => setStaffForm({ ...staffForm, whatsapp_number: e.target.value })} className="input-dark" placeholder="+60123456789" data-testid="staff-form-wa" />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-[0.2em] text-[#ffd700] block mb-2">Referral Code <span className="text-white/30 normal-case">(auto-generated if blank)</span></label>
+                  <label className="text-xs tracking-[0.02em] text-[#ffd700] block mb-2">Referral Code <span className="text-white/30 normal-case">(auto-generated if blank)</span></label>
                   <input value={staffForm.referral_code} onChange={(e) => setStaffForm({ ...staffForm, referral_code: e.target.value.toUpperCase() })} className="input-dark" placeholder="SAM001" data-testid="staff-form-referral" />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="text-xs uppercase tracking-[0.2em] text-[#00f0ff] block mb-2">Shared Warehouse <span className="text-white/30 normal-case">(optional — staff sharing one physical storage place)</span></label>
+                  <label className="text-xs tracking-[0.02em] text-[#00f0ff] block mb-2">Shared Warehouse <span className="text-white/30 normal-case">(optional — staff sharing one physical storage place)</span></label>
                   <input value={staffForm.warehouse_name} onChange={(e) => setStaffForm({ ...staffForm, warehouse_name: e.target.value })} className="input-dark" placeholder="e.g. Main Store — leave blank for personal stock" data-testid="staff-form-warehouse" />
                   <p className="text-[10px] text-white/40 mt-1">Give two or more staff the exact same warehouse name and their "My Stock" becomes one shared pool — selling decrements it for everyone, no more double-counting.</p>
                 </div>
@@ -2174,12 +2173,12 @@ const SuperAdminDashboard = () => {
                     <div className="text-xs text-white/50 truncate">{s.email}</div>
                     <div className="flex items-center gap-2 mt-1 flex-wrap">
                       {s.is_admin_user ? (
-                        <span className="text-[10px] uppercase tracking-wider bg-[#ff007f]/20 text-[#ff007f] px-2 py-0.5 rounded-full font-bold">{s.role === 'master_admin' ? 'Owner' : 'Admin'}</span>
+                        <span className="text-[10px] tracking-[0.02em] bg-[#ff007f]/20 text-[#ff007f] px-2 py-0.5 rounded-full font-bold">{s.role === 'master_admin' ? 'Owner' : 'Admin'}</span>
                       ) : (
-                        <span className="text-[10px] uppercase tracking-wider bg-[#ffd700]/15 text-[#ffd700] px-2 py-0.5 rounded-full font-bold">{s.referral_code}</span>
+                        <span className="text-[10px] tracking-[0.02em] bg-[#ffd700]/15 text-[#ffd700] px-2 py-0.5 rounded-full font-bold">{s.referral_code}</span>
                       )}
                       {s.warehouse_name && (
-                        <span className="text-[10px] uppercase tracking-wider bg-[#00f0ff]/15 text-[#00f0ff] px-2 py-0.5 rounded-full font-bold">{s.warehouse_name}</span>
+                        <span className="text-[10px] tracking-[0.02em] bg-[#00f0ff]/15 text-[#00f0ff] px-2 py-0.5 rounded-full font-bold">{s.warehouse_name}</span>
                       )}
                       {s.whatsapp_number && (
                         <a href={`https://wa.me/${s.whatsapp_number.replace(/\D/g,'')}`} target="_blank" rel="noopener noreferrer" className="text-[#39ff14] hover:scale-110 transition-transform"><FaWhatsapp size={12} /></a>
@@ -2214,7 +2213,7 @@ const SuperAdminDashboard = () => {
 // ── AI Chat for Admin ──────────────────────────────────────────────────────
 const AdminAIChat = ({ onClose }) => {
   const [msgs, setMsgs] = React.useState([
-    { role: 'assistant', content: 'Hi boss! Ask me about sales, products, staff performance or anything you need.' }
+    { role: 'assistant', content: 'Ask me about sales, products, stock or staff performance.' }
   ]);
   const [input, setInput] = React.useState('');
   const [loading, setLoading] = React.useState(false);
@@ -2249,7 +2248,7 @@ const AdminAIChat = ({ onClose }) => {
         <div style={{display:'flex',alignItems:'center',gap:10}}>
           <FaRobot size={15} />
           <div>
-            <div style={{fontWeight:800,fontSize:12,letterSpacing:'0.04em'}}>AI ASSISTANT</div>
+            <div style={{fontWeight:800,fontSize:12,letterSpacing:'0.01em'}}>AI assistant</div>
             <div style={{fontSize:10,opacity:0.8}}>Admin context</div>
           </div>
         </div>

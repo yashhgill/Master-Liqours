@@ -30,7 +30,7 @@ const Cart = () => {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 40, flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ width: 20, height: 1, background: '#ffd700', display: 'inline-block' }} /> Step 1 of 2
           </div>
           <h1 style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 'clamp(40px,6vw,64px)', letterSpacing: '0.02em', lineHeight: 1 }}>
@@ -38,7 +38,7 @@ const Cart = () => {
           </h1>
         </div>
         <button onClick={() => { if (window.confirm('Clear entire cart?')) clearCart(); }}
-          style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', background: 'none', border: 'none', cursor: 'pointer' }}
+          style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.25)', background: 'none', border: 'none', cursor: 'pointer' }}
           className="hover:text-[#ff007f] transition-colors">
           Clear Cart
         </button>
@@ -54,7 +54,7 @@ const Cart = () => {
                 alt={item.name} style={{ width: 72, height: 72, borderRadius: 14, objectFit: 'cover', background: '#111', flexShrink: 0 }}
                 onError={e => { e.target.src = 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=200'; }} />
               <div style={{ flex: 1, minWidth: 120 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 4 }}>{item.category}</div>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.35)', marginBottom: 4 }}>{item.category}</div>
                 <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 20, letterSpacing: '0.02em', marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</div>
                 <div style={{ fontSize: 16, fontWeight: 900, color: '#ff007f' }}>RM{item.price.toFixed(2)}</div>
               </div>
@@ -90,7 +90,7 @@ const Cart = () => {
 
         {/* Summary */}
         <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 28, padding: 28, position: 'sticky', top: 90, height: 'fit-content' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 16 }}>Order Summary</div>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.3)', marginBottom: 16 }}>Order Summary</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontSize: 14, color: 'rgba(255,255,255,0.55)' }}>
             <span>Subtotal ({cart.reduce((s,i) => s+i.quantity,0)} items)</span>
             <span style={{ fontWeight: 700, color: '#fff' }}>RM{total.toFixed(2)}</span>
@@ -106,7 +106,7 @@ const Cart = () => {
           )}
           <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', marginBottom: 20 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 24 }}>
-            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Total</span>
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.02em' }}>Total</span>
             <span style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 40, color: '#ff007f', textShadow: '0 0 20px rgba(255,0,127,0.3)' }}>RM{total.toFixed(2)}</span>
           </div>
           <button onClick={() => navigate('/checkout')}

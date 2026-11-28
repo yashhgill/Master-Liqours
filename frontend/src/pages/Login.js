@@ -5,7 +5,7 @@ import { FaArrowRight, FaGoogle, FaWhatsapp } from 'react-icons/fa';
 
 const GlowInput = ({ label, ...props }) => (
   <div>
-    <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>{label}</label>
+    <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>{label}</label>
     <input
       {...props}
       style={{ width: '100%', boxSizing: 'border-box', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14, padding: '14px 18px', color: '#fff', fontSize: 15, outline: 'none', transition: 'border-color 0.2s', WebkitAppearance: 'none' }}
@@ -82,9 +82,8 @@ const Login = () => {
         <div style={{ position: 'absolute', width: 600, height: 600, top: -100, left: -100, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,0,127,0.2), transparent 65%)', filter: 'blur(100px)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', width: 400, height: 400, bottom: 0, right: 0, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,240,255,0.12), transparent 65%)', filter: 'blur(80px)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
-        <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translateX(-50%)', fontSize: 180, opacity: 0.6, animation: 'bottleFloat 6s ease-in-out infinite', filter: 'drop-shadow(0 0 40px rgba(255,0,127,0.3))' }}>🥃</div>
         <div className="relative z-10 p-14 pb-16">
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ width: 24, height: 1, background: '#ffd700', display: 'inline-block' }} /> Welcome Back Boss
           </div>
           <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 72, lineHeight: 0.95, letterSpacing: '0.02em', marginBottom: 16 }}>
@@ -105,7 +104,7 @@ const Login = () => {
 
           {/* Header */}
           <div style={{ marginBottom: 28 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ width: 20, height: 1, background: '#ffd700', display: 'inline-block' }} /> Sign In
             </div>
             <div className="ml-login-title">WELCOME BACK.</div>
@@ -134,7 +133,7 @@ const Login = () => {
           {/* Divider */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
             <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
-            <span style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.25em', color: 'rgba(255,255,255,0.3)', whiteSpace: 'nowrap' }}>or email lah</span>
+            <span style={{ fontSize: 10, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.3)', whiteSpace: 'nowrap' }}>or email lah</span>
             <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
           </div>
 

@@ -50,7 +50,7 @@ const StaffPerfTab = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-[0.2em] text-white/40 border-b border-white/10">
+              <tr className="text-left text-xs tracking-[0.02em] text-white/40 border-b border-white/10">
                 <th className="pb-3 pr-4">Staff</th>
                 <th className="pb-3 pr-4">Code</th>
                 <th className="pb-3 pr-4">Orders</th>

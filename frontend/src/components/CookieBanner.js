@@ -31,7 +31,6 @@ export default function CookieBanner() {
       animation: 'slideUp 0.3s ease',
     }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-        <span style={{ fontSize: 20, flexShrink: 0 }}>🍪</span>
         <div style={{ flex: 1 }}>
           <p style={{ color: '#fff', fontSize: 13, fontWeight: 600, margin: '0 0 4px' }}>
             We use cookies

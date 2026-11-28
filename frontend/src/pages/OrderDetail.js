@@ -120,12 +120,12 @@ const OrderDetail = () => {
           <div className="text-white/50 text-sm mt-2">Placed {new Date(order.created_at).toLocaleString()}</div>
           <Link to={`/receipt/${order.order_id}`}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12, padding: '7px 16px', background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.3)', borderRadius: 50, color: '#ffd700', fontSize: 12, fontWeight: 700, textDecoration: 'none', letterSpacing: '0.05em' }}>
-            🧾 View Receipt
+            View receipt
           </Link>
         </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border"
           style={{ borderColor: `${meta.color}66`, color: meta.color, background: `${meta.color}10` }}>
-          <span className="text-xs uppercase tracking-[0.2em] font-bold">{meta.label}</span>
+          <span className="text-xs tracking-[0.02em] font-bold">{meta.label}</span>
         </div>
       </div>
 
@@ -238,7 +238,7 @@ const OrderDetail = () => {
         {reviewSent && (
           <div className="surface p-6 text-center">
             <FaStar size={40} className="text-[#ffd700] mx-auto mb-3" style={{display:"block"}} />
-            <div className="display-md text-[#ffd700]">Thanks for the review boss!</div>
+            <div className="display-md text-[#ffd700]">Thanks for the review</div>
           </div>
         )}
 
@@ -248,7 +248,7 @@ const OrderDetail = () => {
               <h2 className="display-md mb-5 flex items-center gap-2"><FaUser className="text-[#00f0ff]" size={18} /> Assigned Staff</h2>
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <div>
-                  <div className="text-xs text-white/40 uppercase tracking-wider">Handling Your Order</div>
+                  <div className="text-xs text-white/40 tracking-[0.02em]">Handling Your Order</div>
                   <div className="display-md neon-cyan-text">{order.staff_name}</div>
                   {order.staff_whatsapp && <div className="text-sm text-white/50 mt-1">{order.staff_whatsapp}</div>}
                 </div>
@@ -271,7 +271,7 @@ const OrderDetail = () => {
             <div className="flex justify-between text-sm"><span className="text-white/60">Points Earned</span><span className="text-[#ffd700] font-bold">+{order.points_earned}</span></div>
           </div>
           <div className="flex justify-between items-baseline mb-6">
-            <span className="text-xs uppercase tracking-wider text-white/50">Products Total</span>
+            <span className="text-xs tracking-[0.02em] text-white/50">Products Total</span>
             <span className="display-lg neon-pink-text">RM{Number(order.total).toFixed(2)}</span>
           </div>
           {order.status === 'pending' && (

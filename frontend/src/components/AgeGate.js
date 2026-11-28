@@ -109,7 +109,7 @@ const AgeGate = () => {
         <img src="/logo-m.png" alt="Masterliqours"
           style={{ width: 66, height: 'auto', margin: '0 auto 20px', display: 'block', filter: 'drop-shadow(0 0 24px rgba(255,0,127,0.6))' }}
           onError={(e) => { e.target.style.display = 'none'; }} />
-        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.32em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.85)', marginBottom: 14 }}>
+        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.85)', marginBottom: 14 }}>
           The Vault · Age Verification
         </div>
         <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(42px, 12vw, 64px)', lineHeight: 0.95, letterSpacing: '0.02em', marginBottom: 16, color: '#fff', textShadow: '0 2px 24px rgba(0,0,0,0.9)' }}>

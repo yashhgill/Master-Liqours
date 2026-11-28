@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import axios from 'axios';
-import { FaSearch, FaUpload, FaCheck, FaSpinner, FaArrowLeft, FaTimes } from 'react-icons/fa';
+import { FaSearch, FaUpload, FaCheck, FaSpinner, FaArrowLeft, FaTimes, FaWineBottle, FaCamera, FaPaste } from 'react-icons/fa';
 import { useAuth } from '../context';
 import { useNavigate } from 'react-router-dom';
 
@@ -20,7 +20,7 @@ function BulkDescBtn({ API }) {
       const r = await fetch(`${API}/api/admin/bulk-generate-descriptions?limit=20`, { method: 'POST', headers: authHeaders(), credentials: 'include' });
       if (!r.ok) throw new Error();
       const d = await r.json();
-      setResult(`✅ ${d.generated} descriptions written`);
+      setResult(`✓ ${d.generated} descriptions written`);
       setTimeout(() => setResult(''), 4000);
     } catch { setResult('Failed'); }
     setRunning(false);
@@ -30,7 +30,7 @@ function BulkDescBtn({ API }) {
       {result && <span className="text-[10px] text-[#39ff14]">{result}</span>}
       <button onClick={run} disabled={running}
         className="px-3 py-1.5 bg-[#00f0ff]/10 border border-[#00f0ff]/30 rounded-xl text-[11px] font-bold text-[#00f0ff] hover:bg-[#00f0ff]/20 transition-all disabled:opacity-40 whitespace-nowrap">
-        {running ? '✨ Writing 20...' : '✨ Bulk AI Descriptions (20)'}
+        {running ? 'Writing 20…' : 'Write 20 descriptions with AI'}
       </button>
     </div>
   );
@@ -92,7 +92,7 @@ export default function ImageTool() {
           e.preventDefault();
           const blob = item.getAsFile();
           if (blob) {
-            setStatus('📋 Image pasted — processing...');
+            setStatus('Image pasted, processing…');
             processBottle(blob);
             return;
           }
@@ -103,7 +103,7 @@ export default function ImageTool() {
       if (text && (text.startsWith('http://') || text.startsWith('https://'))) {
         e.preventDefault();
         setSourceUrl(text);
-        setStatus('📋 URL pasted — press Go or Enter');
+        setStatus('URL pasted, press Go or Enter');
       }
     };
     window.addEventListener('paste', handlePaste);
@@ -249,7 +249,7 @@ export default function ImageTool() {
       backdropImgRef.current = img;
       setActiveBackdropIdx(newIdx);
       if (bottleImgRef.current) redraw();
-      setStatus('✅ Backdrop uploaded and applied!');
+      setStatus('✓ Backdrop uploaded and applied');
     } catch { setStatus('Failed to upload backdrop'); }
     setLoadingBackdrop(false);
     e.target.value = '';
@@ -301,7 +301,7 @@ export default function ImageTool() {
       await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = objUrl; });
       bottleImgRef.current = img;
       redraw();
-      setStatus('Looking good! Adjust then save.');
+      setStatus('Preview ready. Adjust, then save');
     } catch (e) { setStatus(`Error: ${e.message}`); }
     setProcessing(false);
   };
@@ -331,7 +331,7 @@ export default function ImageTool() {
         { withCredentials: true });
       setProducts(prev => prev.map(p => p.product_id === selected.product_id ? { ...p, image_url: imageUrl } : p));
       setSelected(s => ({ ...s, image_url: imageUrl }));
-      setStatus('✅ Saved! Pick next product.');
+      setStatus('✓ Saved. Pick the next product');
       bottleImgRef.current = null; setHasPreview(false);
       if (previewRef.current) previewRef.current.src = '';
     } catch (e) { setStatus(`Failed: ${e.response?.data?.detail || e.message}`); }
@@ -356,7 +356,7 @@ export default function ImageTool() {
       await axios.patch(`${API}/api/admin/products/${selected.product_id}`,
         { name: selected.name, price: selected.price, category: selected.category || 'Whiskey', description: description.trim(), is_active: true },
         { withCredentials: true });
-      setStatus(s => s.startsWith('✅') ? '✅ Image + description saved!' : '✅ Description saved!');
+      setStatus(s => s.startsWith('✓') ? '✓ Image and description saved' : '✓ Description saved');
     } catch {}
   };
 
@@ -428,7 +428,7 @@ export default function ImageTool() {
         <div className="flex-1 overflow-auto p-6">
           {!selected ? (
             <div className="h-full flex items-center justify-center text-white/20">
-              <div className="text-center"><div className="text-5xl mb-3">🍾</div><p className="text-sm">Select a product</p></div>
+              <div className="text-center"><FaWineBottle className="mx-auto mb-3 text-white/25" size={40} /><p className="text-sm">Select a product</p></div>
             </div>
           ) : (
             <div className="max-w-4xl mx-auto grid md:grid-cols-[300px_1fr] gap-8">
@@ -443,7 +443,7 @@ export default function ImageTool() {
                     <div className="text-center text-white/20 p-6">
                       {selected.image_url
                         ? <img src={selected.image_url} alt="" className="w-full h-full object-cover rounded-xl" />
-                        : <><div className="text-4xl mb-2">📷</div><p className="text-xs">Upload bottle image</p></>}
+                        : <><FaCamera className="mx-auto mb-2 text-white/30" size={30} /><p className="text-xs">Upload bottle image</p></>}
                     </div>
                   )}
                 </div>
@@ -451,7 +451,7 @@ export default function ImageTool() {
                 {/* Sliders — only when bottle loaded */}
                 {bottleImgRef.current && (
                   <div className="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-4">
-                    <p className="text-xs text-white/40 font-bold uppercase tracking-wider">Adjust bottle</p>
+                    <p className="text-xs text-white/40 font-bold tracking-[0.02em]">Adjust bottle</p>
                     <div>
                       <div className="flex justify-between text-xs text-white/50 mb-2"><span>Size</span><span className="text-[#ff007f] font-bold">{bottleSize}%</span></div>
                       <input type="range" min={25} max={95} value={bottleSize} onChange={e => setBottleSize(+e.target.value)} className="w-full accent-[#ff007f]" />
@@ -467,7 +467,7 @@ export default function ImageTool() {
               {/* Controls */}
               <div className="space-y-5">
                 <div>
-                  <div className="text-xs text-[#ff007f] font-bold uppercase tracking-wider mb-0.5">{selected.category}</div>
+                  <div className="text-xs text-[#ff007f] font-bold tracking-[0.02em] mb-0.5">{selected.category}</div>
                   <h2 className="font-display text-3xl uppercase leading-tight mb-1">{selected.name}</h2>
                   <div className="text-[#ffd700] font-bold text-lg">RM{selected.price?.toFixed(2)}</div>
                 </div>
@@ -475,7 +475,7 @@ export default function ImageTool() {
                 {/* ── BACKDROP SECTION ── */}
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-white/50">Backdrop</p>
+                    <p className="text-xs font-bold tracking-[0.02em] text-white/50">Backdrop</p>
                     {activeBackdropIdx !== null && (
                       <button onClick={() => setBackdropActive(null)}
                         className="text-[10px] text-white/30 hover:text-[#ff007f] transition-colors">
@@ -520,7 +520,7 @@ export default function ImageTool() {
                 <div className="space-y-3">
                   {/* Paste hint */}
                   <div className="flex items-center gap-2 px-4 py-2.5 bg-[#ff007f]/8 border border-[#ff007f]/20 rounded-2xl text-xs text-[#ff007f]/80">
-                    <span className="text-base">📋</span>
+                    <FaPaste size={14} />
                     <span><strong>Ctrl+V / Cmd+V</strong> anywhere to paste a copied image or URL directly</span>
                   </div>
                   <a href={`https://www.google.com/search?q=${encodeURIComponent(selected.name+' bottle PNG transparent')}&tbm=isch`}
@@ -547,7 +547,7 @@ export default function ImageTool() {
 
                 {/* Status */}
                 {status && (
-                  <div className={`px-4 py-3 rounded-2xl text-sm border ${status.startsWith('✅')?'bg-[#39ff14]/10 border-[#39ff14]/30 text-[#39ff14]':status.startsWith('Error')||status.startsWith('Failed')?'bg-red-500/10 border-red-500/30 text-red-400':'bg-white/5 border-white/10 text-white/60'}`}>
+                  <div className={`px-4 py-3 rounded-2xl text-sm border ${status.startsWith('✓')?'bg-[#39ff14]/10 border-[#39ff14]/30 text-[#39ff14]':status.startsWith('Error')||status.startsWith('Failed')?'bg-red-500/10 border-red-500/30 text-red-400':'bg-white/5 border-white/10 text-white/60'}`}>
                     {status}
                   </div>
                 )}
@@ -563,10 +563,10 @@ export default function ImageTool() {
                 {/* AI Description */}
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-white/40 uppercase tracking-wider font-bold">AI Description</p>
+                    <p className="text-xs text-white/40 tracking-[0.02em] font-bold">AI Description</p>
                     <button onClick={generateDescription} disabled={genDesc||!selected}
                       className="px-3 py-1.5 bg-[#00f0ff]/10 border border-[#00f0ff]/30 rounded-xl text-xs font-bold text-[#00f0ff] hover:bg-[#00f0ff]/20 transition-all disabled:opacity-40">
-                      {genDesc?'✨ Writing...':'✨ Generate'}
+                      {genDesc?'Writing…':'Generate'}
                     </button>
                   </div>
                   <textarea value={description} onChange={e=>setDescription(e.target.value)}

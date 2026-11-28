@@ -763,12 +763,50 @@ async def get_analytics(
     )
     active_sales = result.scalar()
 
+    # Malaysia-time day figures for the Overview cards and the 7-day chart.
+    # Revenue never counts cancelled orders.
+    from models import OrderItem as _OI
+    myt = timedelta(hours=8)
+    now = datetime.utcnow()
+    today_start = (now + myt).replace(hour=0, minute=0, second=0, microsecond=0) - myt
+    week_start = today_start - timedelta(days=6)
+    recent = (await db.execute(
+        select(Order.created_at, Order.total, Order.status).where(Order.created_at >= today_start - timedelta(days=7))
+    )).all()
+    def _ok(st):
+        return str(getattr(st, "value", st)).lower() != "cancelled"
+    daily = []
+    for i in range(7):
+        d0 = week_start + timedelta(days=i)
+        d1 = d0 + timedelta(days=1)
+        rev = sum((t or 0) for c, t, st in recent if d0 <= c < d1 and _ok(st))
+        daily.append({"date": (d0 + myt).strftime("%d %b"), "revenue": round(rev, 2)})
+    y0 = today_start - timedelta(days=1)
+    today_sales = sum((t or 0) for c, t, st in recent if c >= today_start and _ok(st))
+    yesterday_sales = sum((t or 0) for c, t, st in recent if y0 <= c < today_start and _ok(st))
+    today_orders = sum(1 for c, t, st in recent if c >= today_start and _ok(st))
+    valid_total = (await db.execute(select(func.sum(Order.total)).where(Order.status != "cancelled"))).scalar() or 0
+
+    from models import Product as _P
+    top = (await db.execute(
+        select(_P.name, func.sum(_OI.quantity), func.max(_OI.price))
+        .join(Order, Order.order_id == _OI.order_id)
+        .join(_P, _P.product_id == _OI.product_id)
+        .where(Order.status != "cancelled", Order.created_at >= today_start - timedelta(days=30))
+        .group_by(_P.name).order_by(func.sum(_OI.quantity).desc()).limit(5)
+    )).all()
+
     return {
-        "total_sales": total_sales or 0,
+        "total_sales": valid_total,
         "total_orders": total_orders or 0,
         "pending_orders": pending_orders or 0,
         "active_flash_sales": active_sales or 0,
-        "staff_sales": staff_sales
+        "staff_sales": staff_sales,
+        "today_sales": round(today_sales, 2),
+        "yesterday_sales": round(yesterday_sales, 2),
+        "today_orders": today_orders,
+        "daily_revenue": daily,
+        "top_products": [{"name": n, "sold": int(q or 0), "price": round(float(p or 0), 2)} for n, q, p in top],
     }
 
 @router.get("/all-orders")

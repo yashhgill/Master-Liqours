@@ -90,7 +90,7 @@ const ImageUploader = ({ value = '', onChange, label = 'Image', aspect = '16/9',
   return (
     <div className="w-full">
       {label && (
-        <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">{label}</label>
+        <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">{label}</label>
       )}
       <div
         className={`relative ${aspectClass} rounded-2xl border-2 border-dashed transition-all overflow-hidden ${
@@ -128,7 +128,7 @@ const ImageUploader = ({ value = '', onChange, label = 'Image', aspect = '16/9',
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="absolute bottom-2 right-2 px-3 py-1.5 rounded-full bg-black/80 hover:bg-[#ff007f] text-white text-[10px] uppercase tracking-wider font-bold"
+              className="absolute bottom-2 right-2 px-3 py-1.5 rounded-full bg-black/80 hover:bg-[#ff007f] text-white text-[10px] tracking-[0.02em] font-bold"
             >
               Replace
             </button>
@@ -186,7 +186,7 @@ const ImageUploader = ({ value = '', onChange, label = 'Image', aspect = '16/9',
           {value.startsWith('https://pub-') || value.includes('r2.dev') ? (
             <span className="text-[#39ff14]">✓ R2:</span>
           ) : (
-            <span className="text-[#ffd700]">⚠ Local:</span>
+            <span className="text-[#ffd700]">Local:</span>
           )}
           <span className="text-white/30">{value}</span>
         </div>

@@ -27,7 +27,7 @@ const ResetPassword = () => {
     setError(''); setLoading(true);
     try {
       await axios.post(`${API}/auth/reset-password`, { email, token, new_password: password });
-      toast('Password reset! You can now log in.', 'success');
+      toast('Password reset. You can log in now.', 'success');
       navigate('/login');
     } catch (e) { setError(e.response?.data?.detail || 'Reset failed — try requesting a new link'); }
     finally { setLoading(false); }
@@ -42,7 +42,7 @@ const ResetPassword = () => {
 
   if (!token || !email) return sharedPage(
     <div style={{ textAlign: 'center' }}>
-      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,0,127,0.3)', marginBottom: 20 }}>INVALID LINK</div>
+      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.02em', color: 'rgba(255,0,127,0.3)', marginBottom: 20 }}>Invalid link</div>
       <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 40, color: '#ff007f', marginBottom: 12 }}>Invalid Link</div>
       <p style={{ color: 'rgba(255,255,255,0.45)', marginBottom: 28 }}>This reset link is invalid or expired. Request a new one boss.</p>
       <Link to="/forgot-password" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'linear-gradient(135deg,#ff007f,#c8005a)', color: '#fff', padding: '14px 28px', borderRadius: 50, fontWeight: 800, fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none' }}>
@@ -53,20 +53,20 @@ const ResetPassword = () => {
 
   return sharedPage(
     <>
-      <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, color: 'rgba(255,255,255,0.3)', textDecoration: 'none', marginBottom: 32, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+      <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, color: 'rgba(255,255,255,0.3)', textDecoration: 'none', marginBottom: 32, letterSpacing: '0.02em' }}>
         <FaArrowLeft size={10} /> Back to Sign In
       </Link>
-      <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', marginBottom: 10 }}>Reset Password</div>
+      <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', marginBottom: 10 }}>Reset Password</div>
       <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 48, letterSpacing: '0.02em', lineHeight: 1, marginBottom: 8 }}>NEW PASSWORD.</div>
       <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 14, marginBottom: 28 }}>Resetting for <span style={{ color: 'rgba(255,255,255,0.7)' }}>{email}</span></p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div>
-          <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>New Password</label>
+          <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>New Password</label>
           <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Min 6 characters" style={inputStyle}
             onFocus={e => e.target.style.borderColor = 'rgba(255,0,127,0.6)'} onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.1)'} />
         </div>
         <div>
-          <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Confirm Password</label>
+          <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Confirm Password</label>
           <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="Same again"
             onKeyDown={e => e.key === 'Enter' && submit()} style={inputStyle}
             onFocus={e => e.target.style.borderColor = 'rgba(255,0,127,0.6)'} onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.1)'} />

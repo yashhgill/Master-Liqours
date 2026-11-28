@@ -43,14 +43,14 @@ const BrandCarousel = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-10">
         <div className="flex items-end justify-between">
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
               <span style={{ width: 24, height: 1, background: '#ffd700', display: 'inline-block' }} /> Top Shelf
             </div>
             <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(36px,5vw,58px)', letterSpacing: '0.02em', lineHeight: 1 }}>
               Shop by <span style={{ color: '#00f0ff', textShadow: '0 0 30px rgba(0,240,255,0.4)' }}>Brand</span>
             </h2>
           </div>
-          <Link to="/products" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}
+          <Link to="/products" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6 }}
             className="hover:text-[#ff007f] transition-colors hidden sm:flex">
             All Products →
           </Link>
@@ -75,7 +75,7 @@ const BrandCarousel = () => {
             </Link>
           ))}
         </div>
-        <Link to="/products" style={{ display: 'block', textAlign: 'center', marginTop: 18, fontSize: 12, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#ff007f', textDecoration: 'none' }}>
+        <Link to="/products" style={{ display: 'block', textAlign: 'center', marginTop: 18, fontSize: 12, fontWeight: 700, letterSpacing: '0.02em', color: '#ff007f', textDecoration: 'none' }}>
           All Products →
         </Link>
       </div>
@@ -120,7 +120,7 @@ const BrandCarousel = () => {
       {/* Trust bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mt-10 flex items-center justify-center gap-8 flex-wrap">
         {['100% Authentic', 'Direct from Distributors', 'Sealed & Verified'].map(t => (
-          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
+          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.6)' }}>
             <span style={{ color: '#39ff14', fontSize: 10 }}>✓</span> {t}
           </div>
         ))}

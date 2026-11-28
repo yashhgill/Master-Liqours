@@ -128,7 +128,7 @@ const PersonalOrderModal = ({ products, onClose, onSaved }) => {
         <div className="space-y-3">
           {[['name','Customer Name','e.g. Ahmad'],['whatsapp','WhatsApp Number','e.g. 0123456789'],['notes','Notes (optional)','e.g. Paid cash, pickup at Puchong']].map(([key, label, ph]) => (
             <div key={key}>
-              <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-1">{label}{key !== 'notes' && <span className="text-[#ff007f]"> *</span>}</label>
+              <label className="text-xs tracking-[0.02em] text-white/50 block mb-1">{label}{key !== 'notes' && <span className="text-[#ff007f]"> *</span>}</label>
               <input className="input-dark" placeholder={ph} value={customer[key]} onChange={e => setCustomer({ ...customer, [key]: e.target.value })} />
             </div>
           ))}
@@ -136,7 +136,7 @@ const PersonalOrderModal = ({ products, onClose, onSaved }) => {
 
         <div>
           <div className="flex justify-between items-center mb-2">
-            <label className="text-xs uppercase tracking-[0.2em] text-white/50">Items</label>
+            <label className="text-xs tracking-[0.02em] text-white/50">Items</label>
             <button onClick={addItem} className="text-[#39ff14] text-xs flex items-center gap-1 hover:underline"><FaPlus size={10} /> Add item</button>
           </div>
           <div className="space-y-2">
@@ -193,7 +193,7 @@ const TransferModal = ({ order, allStaff, onClose, onTransferred }) => {
         </div>
         <p className="text-white/50 text-sm">Order #{order.order_id.slice(0, 8).toUpperCase()} will be reassigned.</p>
         <div>
-          <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">Transfer to</label>
+          <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">Transfer to</label>
           <select className="input-dark" value={targetId} onChange={e => setTargetId(e.target.value)}>
             <option value="">Select staff</option>
             {allStaff.filter(s => s.staff_id !== order.staff_id).map(s => (
@@ -247,7 +247,7 @@ const StockModal = ({ stock, onClose, onSaved }) => {
           <button onClick={onClose} className="text-white/40 hover:text-white"><FaTimes /></button>
         </div>
         <div className="bg-[#0a0a0a] rounded-xl p-4">
-          <div className="text-xs uppercase tracking-wider text-white/40 mb-1">{stock.product_name}</div>
+          <div className="text-xs tracking-[0.02em] text-white/40 mb-1">{stock.product_name}</div>
           <div className="font-display text-3xl">Current: <span className="neon-cyan-text">×{stock.quantity}</span></div>
         </div>
 
@@ -263,7 +263,7 @@ const StockModal = ({ stock, onClose, onSaved }) => {
         </div>
 
         <div>
-          <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">
+          <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">
             {mode === 'set' ? 'New quantity' : mode === 'add' ? 'Add how many?' : 'Remove how many?'}
           </label>
           <input type="number" min="0" className="input-dark text-center text-2xl font-display"
@@ -316,7 +316,7 @@ const AddStockModal = ({ existingStock, onClose, onSaved }) => {
     setSaving(true);
     try {
       await axios.post(`${API}/staff/my-stock`, { product_id: selected.product_id, quantity }, { withCredentials: true });
-      toast(`✅ ${quantity} × ${selected.product_name} taken from pool`, 'success');
+      toast(`${quantity} × ${selected.product_name} taken from the pool`, 'success');
       onSaved();
       onClose();
     } catch (e) {
@@ -361,7 +361,7 @@ const AddStockModal = ({ existingStock, onClose, onSaved }) => {
                     }`}>
                     <div>
                       <div className="text-sm font-semibold text-white">{p.product_name}</div>
-                      <div className="text-xs text-white/40">RM{p.price} · {alreadyHave ? '📦 already in your stock' : ''}</div>
+                      <div className="text-xs text-white/40">RM{p.price} · {alreadyHave ? 'already in your stock' : ''}</div>
                     </div>
                     <div className="text-right shrink-0 ml-3">
                       <div className={`text-lg font-display font-bold ${p.available_qty < 5 ? 'text-red-400' : p.available_qty < 10 ? 'text-yellow-400' : 'text-[#39ff14]'}`}>
@@ -382,7 +382,7 @@ const AddStockModal = ({ existingStock, onClose, onSaved }) => {
               <div className="bg-[#0a0a0a] rounded-xl p-4 space-y-3 border border-[#ff007f]/20">
                 <div className="flex justify-between items-center">
                   <div>
-                    <div className="text-xs text-white/40 uppercase tracking-wider">Taking from pool</div>
+                    <div className="text-xs text-white/40 tracking-[0.02em]">Taking from pool</div>
                     <div className="text-sm font-bold text-white mt-0.5">{selected.product_name}</div>
                   </div>
                   <div className="text-xs text-white/30">{selected.available_qty} available</div>
@@ -492,7 +492,7 @@ const StaffDashboard = () => {
       {/* Header */}
       <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-start',gap:16,marginBottom:32}}>
         <div>
-          <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.4em',textTransform:'uppercase',color:'rgba(255,215,0,0.7)',marginBottom:10,display:'flex',alignItems:'center',gap:10}}>
+          <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:'rgba(255,215,0,0.7)',marginBottom:10,display:'flex',alignItems:'center',gap:10}}>
             <span style={{width:20,height:1,background:'#ffd700',display:'inline-block'}} /> {isAdmin ? 'Admin Console' : 'Staff Console'}
           </div>
           <h1 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:'clamp(36px,5vw,60px)',letterSpacing:'0.02em',lineHeight:1,marginBottom:6}}>
@@ -510,17 +510,17 @@ const StaffDashboard = () => {
         {STATUS_FLOW.slice(0, 3).map(s => (
           <button key={s.id} onClick={() => setFilter(filter === s.id ? '' : s.id)}
             style={{padding:'20px 22px',textAlign:'left',border:`1px solid ${filter === s.id ? s.color+'66' : 'rgba(255,255,255,0.07)'}`,borderRadius:20,background:filter === s.id ? `${s.color}10` : 'rgba(255,255,255,0.03)',cursor:'pointer',transition:'all 0.25s'}}>
-            <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.3em',textTransform:'uppercase',color:s.color,marginBottom:8}}>{s.label}</div>
+            <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:s.color,marginBottom:8}}>{s.label}</div>
             <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:42,color:s.color,textShadow:`0 0 20px ${s.color}55`,lineHeight:1}}>{counts[s.id] || 0}</div>
           </button>
         ))}
         <div style={{padding:'20px 22px',border:'1px solid rgba(0,240,255,0.15)',borderRadius:20,background:'rgba(0,240,255,0.04)'}}>
-          <div style={{fontSize:10,fontWeight:700,letterSpacing:'0.3em',textTransform:'uppercase',color:'#00f0ff',marginBottom:8}}>My Stock</div>
+          <div style={{fontSize:10,fontWeight:700,letterSpacing: '0.02em',color:'#00f0ff',marginBottom:8}}>My Stock</div>
           <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:42,color:'#00f0ff',textShadow:'0 0 20px rgba(0,240,255,0.3)',lineHeight:1}}>{totalStockItems}</div>
           {(lowStockItems > 0 || oosItems > 0) && (
             <div style={{fontSize:10,marginTop:6}}>
-              {oosItems > 0 && <div style={{color:'#ff007f',fontWeight:700}}>⚠ {oosItems} out of stock</div>}
-              {lowStockItems > 0 && <div style={{color:'#ffd700',fontWeight:700}}>⚠ {lowStockItems} running low</div>}
+              {oosItems > 0 && <div style={{color:'#ff007f',fontWeight:700}}>{oosItems} out of stock</div>}
+              {lowStockItems > 0 && <div style={{color:'#ffd700',fontWeight:700}}>{lowStockItems} running low</div>}
             </div>
           )}
         </div>
@@ -609,16 +609,16 @@ const StaffDashboard = () => {
                       <div className="flex flex-wrap gap-2 pt-3 border-t border-white/5">
                         {next && (
                           <button onClick={() => updateStatus(o.order_id, next.id)} disabled={isBusy}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39ff14] text-black font-black text-xs uppercase tracking-wider hover:brightness-110 transition-all disabled:opacity-50">
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39ff14] text-black font-black text-xs tracking-[0.02em] hover:brightness-110 transition-all disabled:opacity-50">
                             <next.icon size={12} /> → {next.label}
                           </button>
                         )}
                         <button onClick={() => setTransferOrder(o)} disabled={isBusy}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#00f0ff] hover:text-[#00f0ff] text-xs uppercase tracking-wider font-bold transition-all">
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#00f0ff] hover:text-[#00f0ff] text-xs tracking-[0.02em] font-bold transition-all">
                           <FaRandom size={12} /> Transfer
                         </button>
                         <button onClick={() => notifyCustomer(o.order_id)} disabled={isBusy || notifying === o.order_id}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#ffd700] hover:text-[#ffd700] text-xs uppercase tracking-wider font-bold transition-all disabled:opacity-50">
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#ffd700] hover:text-[#ffd700] text-xs tracking-[0.02em] font-bold transition-all disabled:opacity-50">
                           {notifying === o.order_id
                             ? <><FaSpinner size={12} className="animate-spin" /> Sending...</>
                             : notifiedIds[o.order_id]
@@ -627,7 +627,7 @@ const StaffDashboard = () => {
                           }
                         </button>
                         <button onClick={() => cancelOrder(o.order_id)} disabled={isBusy}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#ff007f] hover:text-[#ff007f] text-xs uppercase tracking-wider font-bold transition-all">
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white/60 hover:border-[#ff007f] hover:text-[#ff007f] text-xs tracking-[0.02em] font-bold transition-all">
                           <FaTimes size={12} /> Cancel
                         </button>
                       </div>
@@ -649,7 +649,7 @@ const StaffDashboard = () => {
               <div className="text-xs text-white/40 mt-1">Boss distributes stock → you log it here</div>
             </div>
             <button onClick={() => setShowAddStock(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00f0ff] text-black font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all">
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00f0ff] text-black font-bold text-xs tracking-[0.02em] hover:brightness-110 transition-all">
               <FaPlus size={10} /> Add Stock
             </button>
           </div>
@@ -669,9 +669,9 @@ const StaffDashboard = () => {
                   }`}>
                   <div className="min-w-0 flex-1">
                     <div className="font-bold truncate">{s.product_name}</div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/40">{s.category}</div>
-                    {s.quantity === 0 && <div className="text-[10px] text-[#ff007f] mt-0.5">⚠ Out of stock</div>}
-                    {s.quantity > 0 && s.quantity <= 2 && <div className="text-[10px] text-[#ffd700] mt-0.5">⚠ Running low</div>}
+                    <div className="text-[10px] tracking-[0.02em] text-white/40">{s.category}</div>
+                    {s.quantity === 0 && <div className="text-[10px] text-[#ff007f] mt-0.5">Out of stock</div>}
+                    {s.quantity > 0 && s.quantity <= 2 && <div className="text-[10px] text-[#ffd700] mt-0.5">Running low</div>}
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
@@ -746,7 +746,7 @@ const StaffDashboard = () => {
 // ── AI Chat Sidebar for Staff ──────────────────────────────────────────────
 const StaffAIChat = () => {
   const [msgs, setMsgs] = useState([
-    { role: 'assistant', content: 'Hi! I can help you with orders, products, stock questions. Ask me anything boss.' }
+    { role: 'assistant', content: 'Ask me about orders, products or stock.' }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -790,7 +790,7 @@ const StaffAIChat = () => {
         <div style={{display:'flex',alignItems:'center',gap:10}}>
           <FaRobot size={15} />
           <div>
-            <div style={{fontWeight:800,fontSize:13,letterSpacing:'0.04em'}}>AI ASSISTANT</div>
+            <div style={{fontWeight:800,fontSize:13,letterSpacing:'0.01em'}}>AI assistant</div>
             <div style={{fontSize:10,opacity:0.8}}>Ask about products & orders</div>
           </div>
         </div>

@@ -9,7 +9,7 @@ const ChatWidget = () => {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hey! I'm KiLi 🍹 your Masterliqours AI buddy. Tell me what you're looking for — occasion, budget, or just vibes — and I'll find the perfect drink for you lah!" }
+    { role: 'assistant', content: "Hi, I'm KiLi, the Masterliqours assistant. Tell me what you're looking for — occasion, budget, or just vibes — and I'll suggest a bottle." }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -36,9 +36,9 @@ const ChatWidget = () => {
       setMessages(m => [...m, { role: 'assistant', content: res.data.response }]);
     } catch {
       if (!user) {
-        setMessages(m => [...m, { role: 'assistant', content: "You need to sign in first lah! 😅 Create a free account or login to chat with me 👉" }]);
+        setMessages(m => [...m, { role: 'assistant', content: "Sign in first to chat with me. Creating an account is free." }]);
       } else {
-        setMessages(m => [...m, { role: 'assistant', content: 'KiLi taking a quick nap... Try again in a bit or WhatsApp our staff lah! 🍹' }]);
+        setMessages(m => [...m, { role: 'assistant', content: 'KiLi is unavailable right now. Try again in a bit, or WhatsApp our staff.' }]);
       }
     } finally { setLoading(false); }
   };
@@ -66,7 +66,7 @@ const ChatWidget = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <FaRobot size={16} />
               <div>
-                <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '0.05em' }}>KiLi — AI Assistant 🍹</div>
+                <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: '0.05em' }}>KiLi, shop assistant</div>
                 <div style={{ fontSize: 10, opacity: 0.8 }}>Ask about products, orders lah</div>
               </div>
             </div>

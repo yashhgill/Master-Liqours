@@ -50,7 +50,7 @@ export function DeliveryIndex() {
   });
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6" style={{ paddingTop: 40, paddingBottom: 80 }}>
-      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase' }}>Where we deliver</div>
+      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.02em' }}>Where we deliver</div>
       <H as="h1" size={52}>Alcohol delivery across the <span style={{ color: '#ff007f' }}>Klang Valley</span></H>
       <p style={{ color: 'rgba(255,255,255,0.6)', maxWidth: 720, marginTop: 14, lineHeight: 1.7 }}>{SEO.summary}</p>
       <Perks />
@@ -95,7 +95,7 @@ export default function DeliveryArea() {
       <nav style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', marginBottom: 14 }}>
         <Link to="/" style={{ color: 'inherit' }}>Home</Link> › <Link to="/delivery" style={{ color: 'inherit' }}>Delivery areas</Link> › {a.name}
       </nav>
-      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase' }}>Same-day delivery · {a.short}</div>
+      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.02em' }}>Same-day delivery · {a.short}</div>
       <H as="h1" size={52}>Alcohol delivery in <span style={{ color: '#ff007f' }}>{a.name}</span></H>
       <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: 760, marginTop: 14, lineHeight: 1.7, fontSize: 16 }}>{a.intro}</p>
       <p style={{ color: 'rgba(255,255,255,0.5)', maxWidth: 760, marginTop: 8, lineHeight: 1.7, fontSize: 14 }}>{a.notes}</p>
@@ -155,7 +155,7 @@ export function FaqPage() {
   });
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6" style={{ paddingTop: 40, paddingBottom: 80 }}>
-      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase' }}>Help</div>
+      <div style={{ color: '#ff007f', fontSize: 11, fontWeight: 700, letterSpacing: '0.02em' }}>Help</div>
       <H as="h1" size={52}>Frequently asked <span style={{ color: '#ff007f' }}>questions</span></H>
       <div style={{ marginTop: 24 }}><Faq items={SEO.faq} /></div>
       <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14, marginTop: 28 }}>

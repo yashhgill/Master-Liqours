@@ -90,7 +90,7 @@
   }
 
   .eyebrow {
-    @apply text-xs uppercase tracking-[0.25em] font-bold text-[#ffd700];
+    @apply text-xs tracking-[0.02em] font-semibold text-[#ffd700];
   }
 
   .neon-cyan-text {
@@ -457,7 +457,7 @@ input, textarea, select { font-size: 16px !important; }
 .dv-greet{position:relative;overflow:hidden;margin:40px auto 0;max-width:1280px;width:calc(100% - 32px);display:flex;gap:28px;align-items:center;padding:28px 32px;border-radius:24px;
   border:1px solid rgba(255,178,26,.35);background:linear-gradient(120deg,rgba(255,0,127,.16),rgba(255,122,0,.12) 55%,rgba(255,215,0,.08)),#0b0507;box-shadow:0 0 60px -20px rgba(255,122,0,.45)}
 .dv-greet-diyas{display:flex;align-items:flex-end;gap:6px;flex:none}
-.dv-greet-kicker{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#ffc21a}
+.dv-greet-kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:#ffc21a}
 .dv-greet-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.5vw,56px);line-height:1;margin:6px 0 8px;color:#fff;text-shadow:0 0 26px rgba(255,122,0,.55)}
 .dv-greet-copy{color:rgba(255,255,255,.72);max-width:60ch;margin:0;font-size:15px}
 .dv-kolam{position:absolute;right:-60px;top:50%;width:300px;height:300px;transform:translateY(-50%);opacity:.22;pointer-events:none;
@@ -488,7 +488,7 @@ input, textarea, select { font-size: 16px !important; }
 .fx-xmas{background:radial-gradient(ellipse 60% 70% at 78% 55%,rgba(200,16,46,.38),transparent 70%),radial-gradient(ellipse 50% 60% at 10% 10%,rgba(255,0,127,.22),transparent 70%),radial-gradient(ellipse 40% 50% at 60% 110%,rgba(15,107,62,.35),transparent 70%),#07030a}
 .fx-ny{background:radial-gradient(ellipse 60% 70% at 75% 50%,rgba(255,178,26,.22),transparent 70%),radial-gradient(ellipse 45% 55% at 5% 0%,rgba(255,0,127,.18),transparent 70%),radial-gradient(ellipse 40% 50% at 95% 100%,rgba(0,240,255,.12),transparent 70%),#050505}
 .fx-hero-copy{position:relative;z-index:2;max-width:560px}
-.fx-kicker{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#ffd27a}
+.fx-kicker{font-size:11px;font-weight:800;letter-spacing:.02em;color:#ffd27a}
 .fx-title{font-family:'Bebas Neue',sans-serif;line-height:.86;margin:12px 0 14px;color:#fff;font-weight:400}
 .fx-title span{display:block;font-size:clamp(46px,6.4vw,92px);letter-spacing:.02em}
 .fx-title em{display:block;font-style:normal;font-size:clamp(62px,9vw,134px);color:#ff007f;text-shadow:0 0 22px rgba(255,0,127,.75),0 0 60px rgba(255,0,127,.45)}
@@ -531,7 +531,7 @@ input, textarea, select { font-size: 16px !important; }
 .fx-count{display:flex;gap:10px;margin:0 0 18px}
 .fx-count-cell{min-width:64px;padding:10px 8px;border-radius:14px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,210,122,.3);backdrop-filter:blur(10px)}
 .fx-count-cell b{display:block;font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:#ffd27a;font-weight:400}
-.fx-count-cell span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.fx-count-cell span{font-size:10px;letter-spacing:.02em;color:rgba(255,255,255,.55)}
 .fx-ny-cheers{display:inline-flex;gap:10px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:30px;color:#ffd27a;margin:0 0 16px}
 
 /* greeting cards */
@@ -561,4 +561,4 @@ input, textarea, select { font-size: 16px !important; }
 .fx-pc{position:absolute;z-index:2;left:4%;bottom:9%;width:32%;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5%;container-type:inline-size}
 .fx-pc-cell{aspect-ratio:1/1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14%;background:rgba(0,0,0,.55);border:1px solid rgba(255,210,122,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 18px rgba(255,190,60,.18)}
 .fx-pc-cell b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:11cqw;line-height:1;color:#ffd27a;text-shadow:0 0 12px rgba(255,190,60,.45)}
-.fx-pc-cell span{font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:4%}
+.fx-pc-cell span{font-size:3.6cqw;letter-spacing:.02em;color:rgba(255,255,255,.7);margin-top:4%}

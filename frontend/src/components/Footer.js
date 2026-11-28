@@ -17,7 +17,7 @@ const Footer = () => {
     if (!email) return;
     try {
       await axios.post(`${API}/newsletter/subscribe`, { email });
-      setMsg("You're in! Welcome to the family.");
+      setMsg("You're subscribed");
       setEmail('');
     } catch (err) {
       setMsg(err.response?.data?.detail || 'Cannot subscribe, try again');
@@ -53,7 +53,7 @@ const Footer = () => {
                 <span style={{ display: 'none', width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg,#ffd700,#b8860b)', alignItems: 'center', justifyContent: 'center', color: '#000', fontWeight: 900, fontSize: 18 }}>M</span>
               </div>
               <div>
-                <div style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.4em', color: 'rgba(255,215,0,0.6)', fontWeight: 600 }}>Premium Liquor</div>
+                <div style={{ fontSize: 9, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.6)', fontWeight: 600 }}>Premium Liquor</div>
                 <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 22, letterSpacing: '0.08em', color: '#fff' }}>MASTERLIQOURS</div>
               </div>
             </Link>
@@ -80,7 +80,7 @@ const Footer = () => {
 
           {/* Shop */}
           <div className="md:col-span-2">
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Shop</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Shop</div>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
               {['Whiskey','Vodka','Gin','Rum','Cognac','Brandy','Tequila','Liqueur','Wine','Champagne'].map(c => (
                 <li key={c}>
@@ -96,7 +96,7 @@ const Footer = () => {
 
           {/* Info */}
           <div className="md:col-span-2">
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Info</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Info</div>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 ['Rewards Program', '/dashboard'],
@@ -126,7 +126,7 @@ const Footer = () => {
 
           {/* Newsletter */}
           <div className="md:col-span-4">
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Newsletter</div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.3)', marginBottom: 20 }}>Newsletter</div>
             <p style={{ color: 'rgba(255,255,255,0.45)', marginBottom: 20, lineHeight: 1.7, fontSize: 14 }}>
               Subscribe for flash sales, new drops, and exclusive deals — first to know, first to order.
             </p>

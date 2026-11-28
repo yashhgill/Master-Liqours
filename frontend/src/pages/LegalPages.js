@@ -1,3 +1,4 @@
+import { FaFileAlt } from 'react-icons/fa';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 
@@ -72,7 +73,7 @@ export default function LegalPage() {
   if (!data) return (
     <div className="min-h-screen bg-[#030303] text-white flex items-center justify-center">
       <div className="text-center">
-        <div className="text-5xl mb-4">📄</div>
+        <FaFileAlt className="mx-auto mb-4 text-white/30" size={40} />
         <p className="text-white/50 mb-4">Page not found</p>
         <Link to="/" className="text-[#ff007f] hover:underline">Go home</Link>
       </div>

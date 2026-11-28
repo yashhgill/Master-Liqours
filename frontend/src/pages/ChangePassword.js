@@ -7,7 +7,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const PasswordField = ({ label, value, onChange, placeholder, show, onToggle, onEnter }) => (
   <div>
-    <label className="text-xs uppercase tracking-[0.2em] text-white/50 block mb-2">{label}</label>
+    <label className="text-xs tracking-[0.02em] text-white/50 block mb-2">{label}</label>
     <div className="relative">
       <input
         type={show ? 'text' : 'password'}
@@ -86,7 +86,7 @@ const ChangePassword = () => {
       ) : success ? (
         <div className="surface p-8 text-center">
           <FaCheckCircle size={48} className="text-[#39ff14] mx-auto mb-4" />
-          <h2 className="display-md mb-2">Password Changed!</h2>
+          <h2 className="display-md mb-2">Password changed</h2>
           <p className="text-white/50 mb-6">Your new password is active. Use it next time you log in.</p>
           <button onClick={() => setSuccess(false)} className="btn-pink">Change Again</button>
         </div>

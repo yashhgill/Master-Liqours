@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '../context';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { FaSearch, FaSlidersH, FaTh, FaList, FaHeart, FaRegHeart, FaTimes, FaPhone, FaWhatsapp, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaSearch, FaSlidersH, FaTh, FaList, FaHeart, FaRegHeart, FaTimes, FaPhone, FaWhatsapp, FaChevronLeft, FaChevronRight, FaWineBottle } from 'react-icons/fa';
 import ProductCard from '../components/ProductCard';
 import useSeo from '../seo/useSeo';
 import { track } from '../lib/analytics';
@@ -33,7 +33,7 @@ const PRICE_RANGES = [
   { label: 'Above RM500', min: 500, max: Infinity },
 ];
 const SORT_OPTIONS = [
-  { label: '🔥 Best Sellers', value: 'trending' },
+  { label: 'Best Sellers', value: 'trending' },
   { label: 'Newest First', value: '' },
   { label: 'Price: Low → High', value: 'price_asc' },
   { label: 'Price: High → Low', value: 'price_desc' },
@@ -74,7 +74,7 @@ const OrderWithBossModal = ({ product, onClose }) => {
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4">
     <div className="surface max-w-sm w-full p-6 text-center space-y-4">
       <button onClick={onClose} className="absolute top-4 right-4 text-white/40 hover:text-white"><FaTimes /></button>
-      <div className="text-4xl">🍾</div>
+      <FaWineBottle className="text-white/25" size={36} />
       <h3 className="display-md">Out of Stock</h3>
       <p className="text-white/60 text-sm">
         <span className="font-bold text-white">{product.name}</span> is currently unavailable from our stock.
@@ -290,7 +290,7 @@ const Products = () => {
             </div>
             <div className="absolute inset-0 flex flex-col items-center justify-center z-10">
               <div className="bg-black/80 backdrop-blur-sm rounded-2xl px-4 py-3 text-center border border-[#ff007f30]">
-                <div className="text-[#ff007f] font-bold text-xs uppercase tracking-wider mb-1">Out of Stock</div>
+                <div className="text-[#ff007f] font-bold text-xs tracking-[0.02em] mb-1">Out of Stock</div>
                 <button className="text-white text-xs font-bold bg-[#ff007f] px-3 py-1 rounded-full hover:brightness-110 transition-all">
                   Order with Boss
                 </button>
@@ -446,13 +446,13 @@ const Products = () => {
                 )}
                 {selected && (
                   <div className="flex items-center justify-between px-3 py-2 bg-[#ff007f20] border border-[#ff007f30] rounded-xl text-sm">
-                    <span className="text-[#ff007f]">📦 {selected}</span>
+                    <span className="text-[#ff007f]">{selected}</span>
                     <button onClick={() => setCat('')}><FaTimes size={10} className="text-white/40 hover:text-[#ff007f]" /></button>
                   </div>
                 )}
                 {priceRange > 0 && (
                   <div className="flex items-center justify-between px-3 py-2 bg-[#ffd70020] border border-[#ffd70030] rounded-xl text-sm">
-                    <span className="text-[#ffd700]">💰 {PRICE_RANGES[priceRange].label}</span>
+                    <span className="text-[#ffd700]">{PRICE_RANGES[priceRange].label}</span>
                     <button onClick={() => setPriceRange(0)}><FaTimes size={10} className="text-white/40 hover:text-[#ff007f]" /></button>
                   </div>
                 )}
@@ -467,8 +467,7 @@ const Products = () => {
         {/* Trending label */}
         {sort === 'trending' && !loading && (
           <div className="mb-4 flex items-center gap-2 text-xs text-white/40">
-            <span className="text-[#ff007f]">🔥</span>
-            Sorted by what's selling most — top bottles first
+            Sorted by what's selling most
           </div>
         )}
 
@@ -480,7 +479,7 @@ const Products = () => {
           </div>
         ) : products.length === 0 ? (
           <div className="text-center py-20 surface">
-            <div className="text-5xl mb-4">🍾</div>
+            <FaWineBottle className="mx-auto mb-4 text-white/25" size={44} />
             <div className="display-md mb-3 text-white/70">No drops found lah</div>
             <p className="text-white/50 mb-6">Try a different search or remove some filters boss.</p>
             <button onClick={clearAll} className="btn-pink">Clear filters</button>
@@ -506,11 +505,11 @@ const Products = () => {
                           onError={e => e.target.src = 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=200'} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs uppercase tracking-wider text-white/40 mb-1">{p.category}</div>
+                        <div className="text-xs tracking-[0.02em] text-white/40 mb-1">{p.category}</div>
                         <div className="font-display text-xl uppercase truncate group-hover:text-[#ff007f] transition-colors">{p.name}</div>
                         <div className="text-white/50 text-sm mt-1 line-clamp-1">{p.description || '—'}</div>
                         {sort === 'trending' && (p.sales_count || 0) > 0 && (
-                          <div className="text-[10px] text-[#ffd700] mt-1">🔥 {p.sales_count} sold</div>
+                          <div className="text-[10px] text-white/50 mt-1 tabular-nums">{p.sales_count} sold</div>
                         )}
                       </div>
                       <div className="text-right shrink-0">

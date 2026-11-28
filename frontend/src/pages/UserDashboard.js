@@ -77,7 +77,7 @@ const UserDashboard = () => {
           <div className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
             <div className="h-full bg-gradient-to-r from-[#ff007f] via-[#ffd700] to-[#00f0ff]" style={{ width: `${progress}%` }} />
           </div>
-          <div className="text-xs text-white/50 mt-2">{Math.max(0, nextTier.goal - (user?.points || 0))} points lagi to {nextTier.name} tier!</div>
+          <div className="text-xs text-white/50 mt-2">{Math.max(0, nextTier.goal - (user?.points || 0))} points to {nextTier.name}</div>
         </div>
       )}
 
@@ -88,7 +88,7 @@ const UserDashboard = () => {
             {[1,2,3].map(i => <div key={i} style={{height:72,borderRadius:16,background:'rgba(255,255,255,0.04)',animation:'pulse 1.5s ease-in-out infinite'}} />)}
           </div>
         ) : orders.length === 0 ? (
-          <div className="text-center py-12 text-white/40">No orders yet boss. <Link to="/products" className="text-[#ff007f] hover:underline">Start shopping lah!</Link></div>
+          <div className="text-center py-12 text-white/40">No orders yet. <Link to="/products" className="text-[#ff007f] hover:underline">Start shopping</Link></div>
         ) : (
           <div className="space-y-3">
             {(showAllOrders ? orders : orders.slice(0, 8)).map((o) => (

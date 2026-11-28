@@ -117,7 +117,7 @@ const Slider = ({ items, renderItem, title, eyebrow, viewAllLink }) => {
         </div>
         <div className="flex items-center gap-3">
           {viewAllLink && (
-            <Link to={viewAllLink} className="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-white/40 hover:text-[#ff007f] transition-colors mr-2">
+            <Link to={viewAllLink} className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.02em] font-bold text-white/40 hover:text-[#ff007f] transition-colors mr-2">
               View All <FaArrowRight size={11} />
             </Link>
           )}
@@ -166,9 +166,9 @@ const MysteryDropCard = ({ drop }) => {
         {!revealed && (
           <button onClick={() => setRevealed(true)}
             className="absolute inset-0 flex flex-col items-center justify-center bg-black/70 backdrop-blur-md hover:bg-black/50 transition-all">
-            <div className="text-5xl mb-3" style={{ animation: 'mysteryBob 3s ease-in-out infinite' }}>✦</div>
+            <div className="text-5xl mb-3">✦</div>
             <div className="font-display text-xl" style={{ color: '#ff007f' }}>Tap to Reveal</div>
-            <div className="text-white/50 text-xs uppercase tracking-wider mt-1">{drop.label}</div>
+            <div className="text-white/50 text-xs tracking-[0.02em] mt-1">{drop.label}</div>
           </button>
         )}
         {revealed && (
@@ -180,7 +180,7 @@ const MysteryDropCard = ({ drop }) => {
       <div className="p-5">
         {revealed ? (
           <>
-            <div className="text-xs uppercase tracking-wider mb-1" style={{ color: '#ffd700' }}>{drop.product?.category}</div>
+            <div className="text-xs tracking-[0.02em] mb-1" style={{ color: '#ffd700' }}>{drop.product?.category}</div>
             <div className="font-display text-xl uppercase mb-2">{drop.product?.name}</div>
             <div className="flex items-baseline gap-2 mb-4">
               <span className="text-white/40 line-through text-sm">RM{drop.product?.price?.toFixed(2)}</span>
@@ -192,7 +192,7 @@ const MysteryDropCard = ({ drop }) => {
           </>
         ) : (
           <>
-            <div className="text-xs text-white/40 uppercase tracking-wider mb-1">{drop.label}</div>
+            <div className="text-xs text-white/40 tracking-[0.02em] mb-1">{drop.label}</div>
             <div className="text-lg text-white/30 mb-3">{drop.product?.category} drop — {Math.round(drop.discount_percentage)}% off</div>
             <button onClick={() => setRevealed(true)} className="btn-pink w-full text-sm">Reveal Drop</button>
           </>
@@ -383,6 +383,12 @@ const Home = () => {
   };
 
   const hero = slides[slide] || slides[0] || null;
+  // Sale lines only appear while a flash sale is actually running.
+  const maxSalePct = flashSales.reduce((m, f) => Math.max(m, Math.round(f.discount_percentage || 0)), 0);
+  const tickerItems = [
+    ...(flashSales.length ? ['Flash sales live', ...(maxSalePct > 0 ? [`Up to ${maxSalePct}% off today`] : [])] : []),
+    '500+ premium bottles', 'Same-day KL & Klang Valley delivery', '100% authentic', 'Premium spirits',
+  ];
   const isPoster = hero?.bg_image && hero?.show_text === false;
 
   return (
@@ -530,7 +536,7 @@ const Home = () => {
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-6" style={{ marginBottom: 20 }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#ffd700', boxShadow: '0 0 8px #ffd700', animation: 'tagPulse 2s infinite', display: 'inline-block', flexShrink: 0 }} />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.75)', background: 'none' }}>{hero.eyebrow}</span>
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.75)', background: 'none' }}>{hero.eyebrow}</span>
             </div>
 
             {/* Headline */}
@@ -563,7 +569,7 @@ const Home = () => {
         <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 md:hidden"
           style={{ opacity: 0.4, animation: 'fadeIn 1s 2s both' }}>
           <FaChevronLeft size={12} />
-          <span style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase' }}>Swipe</span>
+          <span style={{ fontSize: 10, letterSpacing: '0.02em' }}>Swipe</span>
           <FaChevronRight size={12} />
         </div>
 
@@ -613,15 +619,6 @@ const Home = () => {
           ))}
         </div>
 
-        {/* Scroll hint */}
-        <div className="absolute bottom-8 left-12 z-10 hidden md:flex items-center gap-3"
-          style={{ opacity: 0, animation: 'fadeIn 1s 1.5s forwards' }}>
-          <div style={{ width: 48, height: 1, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3))' }} />
-          <div style={{ width: 8, height: 14, borderRadius: 4, border: '1px solid rgba(255,255,255,0.2)', display: 'flex', justifyContent: 'center', paddingTop: 3 }}>
-            <div style={{ width: 2, height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.4)', animation: 'scrollDot 1.8s ease-in-out infinite' }} />
-          </div>
-          <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)', letterSpacing: '0.25em', textTransform: 'uppercase' }}>Scroll</span>
-        </div>
       </section>
       )}
 
@@ -630,7 +627,7 @@ const Home = () => {
         <div style={{ display: 'flex', width: 'max-content', animation: 'marquee 18s linear infinite', gap: 0 }}>
           {[...Array(2)].map((_, rep) => (
             <React.Fragment key={rep}>
-              {['Flash Sales Live', '500+ Premium Bottles', 'Up to 50% Off Today', 'Same-Day KL & Klang Valley Delivery', '100% Authentic Guaranteed', 'Premium Spirits'].map((t, i) => (
+              {tickerItems.map((t, i) => (
                 <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 16, padding: '0 40px', color: '#030303', fontSize: 13, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
                   {t} <span style={{ color: 'rgba(0,0,0,0.3)' }}>·</span>
                 </span>
@@ -721,7 +718,7 @@ const Home = () => {
               <div key={i} className="rounded-[28px] p-10 relative overflow-hidden hover:-translate-y-2 transition-transform duration-300"
                 style={{ border: `1px solid ${t.border}`, background: 'rgba(255,255,255,0.02)', boxShadow: t.glow ? `0 0 60px ${t.glow}` : 'none' }}>
                 {t.glow && <div style={{ position: 'absolute', top: -80, right: -80, width: 200, height: 200, borderRadius: '50%', background: t.glow, filter: 'blur(60px)', pointerEvents: 'none' }} />}
-                                <div style={{ fontSize: 11, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: 8 }}>{t.tier}</div>
+                                <div style={{ fontSize: 11, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.6)', marginBottom: 8 }}>{t.tier}</div>
                 <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 44, color: t.col, textShadow: t.glow ? `0 0 30px ${t.glow}` : 'none', marginBottom: 28 }}>{t.name}</div>
                 {t.perks.map((p, j) => (
                   <div key={j} className="flex items-start gap-3 mb-3" style={{ fontSize: 14, color: 'rgba(255,255,255,0.82)' }}>
@@ -765,7 +762,7 @@ const Home = () => {
             <div className="absolute pointer-events-none" style={{ bottom: -100, left: '30%', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,240,255,0.12), transparent 60%)', filter: 'blur(60px)', animation: 'orbB 16s ease-in-out infinite alternate' }} />
 
             <div className="relative z-10 max-w-xl">
-              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: '#ffd700', marginBottom: 20 }}>Ready Boss?</div>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: '#ffd700', marginBottom: 20 }}>Ready Boss?</div>
               <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(52px,6vw,80px)', lineHeight: 0.95, marginBottom: 20 }}>
                 YOUR DRINKS.<br />
                 <span style={{ color: '#ff007f', textShadow: '0 0 40px rgba(255,0,127,0.4)' }}>YOUR DOORSTEP.</span><br />

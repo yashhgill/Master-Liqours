@@ -33,7 +33,7 @@ const Table = ({ head, rows, empty }) => (
   <div className="overflow-x-auto">
     <table className="w-full text-sm">
       <thead>
-        <tr className="text-left text-[11px] uppercase tracking-wider text-white/40">
+        <tr className="text-left text-[11px] tracking-[0.02em] text-white/40">
           {head.map((h, i) => <th key={i} className={`py-2 pr-3 font-bold ${i > 0 ? 'text-right' : ''}`}>{h}</th>)}
         </tr>
       </thead>

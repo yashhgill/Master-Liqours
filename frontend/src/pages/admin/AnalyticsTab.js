@@ -24,7 +24,7 @@ const Stat = ({ label, value, prev, color = '#fff', note }) => {
   const change = prev ? Math.round(((Number(String(value).replace(/[^\d.]/g, '')) - prev) / prev) * 100) : null;
   return (
     <div className="surface p-4 sm:p-5">
-      <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 mb-2">{label}</div>
+      <div className="text-[10px] font-bold tracking-[0.02em] text-white/50 mb-2">{label}</div>
       <div className="font-display text-2xl sm:text-3xl" style={{ color }}>{value}</div>
       <div className="text-[11px] mt-1 min-h-[16px]">
         {change !== null && Number.isFinite(change) && (
@@ -125,7 +125,7 @@ const ProductTable = ({ rows, empty, showCarts = true }) => (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-[10px] uppercase tracking-wider text-white/45">
+          <tr className="text-left text-[10px] tracking-[0.02em] text-white/45">
             <th className="py-2 pr-3">Bottle</th><th className="py-2 pr-3 text-right">Views</th>
             {showCarts && <th className="py-2 pr-3 text-right">Carts</th>}<th className="py-2 text-right">Stock</th>
           </tr>

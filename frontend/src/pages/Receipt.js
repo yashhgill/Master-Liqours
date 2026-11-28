@@ -26,7 +26,7 @@ export default function Receipt() {
       await navigator.share({ title: `Masterliqours Receipt #${order.order_number || orderId.slice(0,8).toUpperCase()}`, url });
     } else {
       await navigator.clipboard.writeText(url);
-      alert('Receipt link copied!');
+      alert('Receipt link copied');
     }
   };
 
@@ -55,7 +55,7 @@ export default function Receipt() {
           ← My Orders
         </Link>
         <button onClick={handleShare} style={{ padding: '8px 18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 50, color: 'rgba(255,255,255,0.6)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
-          Share 🔗
+          Share
         </button>
         <button onClick={handlePrint} style={{ padding: '8px 20px', background: 'linear-gradient(135deg,#ff007f,#c8005a)', border: 'none', borderRadius: 50, color: '#fff', fontSize: 13, fontWeight: 800, cursor: 'pointer', letterSpacing: '0.05em' }}>
           Print / Save PDF
@@ -74,11 +74,11 @@ export default function Receipt() {
           <div style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 36, color: '#ff007f', letterSpacing: '0.05em', marginBottom: 4 }}>
             MASTERLIQOURS
           </div>
-          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, letterSpacing: '0.02em' }}>
             Premium Liquor Delivery · KL & Klang Valley
           </div>
           <div style={{ marginTop: 16, display: 'inline-block', background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.3)', borderRadius: 50, padding: '4px 16px' }}>
-            <span style={{ color: '#ffd700', fontSize: 11, fontWeight: 700, letterSpacing: '0.15em' }}>RECEIPT</span>
+            <span style={{ color: '#ffd700', fontSize: 11, fontWeight: 700, letterSpacing: '0.02em' }}>Receipt</span>
           </div>
         </div>
 
@@ -92,14 +92,14 @@ export default function Receipt() {
               ['Customer', order.customer_name || order.user_name || '—'],
             ].map(([label, value]) => (
               <div key={label}>
-                <div style={{ fontSize: 10, color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 2 }}>{label}</div>
+                <div style={{ fontSize: 10, color: '#999', letterSpacing: '0.02em', marginBottom: 2 }}>{label}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#111' }}>{value}</div>
               </div>
             ))}
           </div>
           {order.delivery_address && (
             <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #f0f0f0' }}>
-              <div style={{ fontSize: 10, color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 2 }}>Delivery Address</div>
+              <div style={{ fontSize: 10, color: '#999', letterSpacing: '0.02em', marginBottom: 2 }}>Delivery Address</div>
               <div style={{ fontSize: 13, color: '#111' }}>{order.delivery_address}</div>
             </div>
           )}
@@ -111,7 +111,7 @@ export default function Receipt() {
             <thead>
               <tr style={{ borderBottom: '1px solid #eee' }}>
                 {['Item', 'Qty', 'Unit Price', 'Total'].map(h => (
-                  <th key={h} style={{ textAlign: h === 'Item' ? 'left' : 'right', padding: '6px 0', fontSize: 10, color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>{h}</th>
+                  <th key={h} style={{ textAlign: h === 'Item' ? 'left' : 'right', padding: '6px 0', fontSize: 10, color: '#999', letterSpacing: '0.02em', fontWeight: 600 }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -147,7 +147,7 @@ export default function Receipt() {
         {/* Staff info */}
         {(order.staff_name || order.staff_whatsapp) && (
           <div style={{ padding: '16px 32px', background: '#f9f9f9', borderBottom: '1px solid #eee' }}>
-            <div style={{ fontSize: 10, color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Your Dedicated Agent</div>
+            <div style={{ fontSize: 10, color: '#999', letterSpacing: '0.02em', marginBottom: 6 }}>Your Dedicated Agent</div>
             <div style={{ fontSize: 14, fontWeight: 700 }}>{order.staff_name}</div>
             {order.staff_whatsapp && <div style={{ fontSize: 12, color: '#666' }}>WhatsApp: {order.staff_whatsapp}</div>}
           </div>
@@ -155,7 +155,7 @@ export default function Receipt() {
 
         {/* Footer */}
         <div style={{ padding: '20px 32px', textAlign: 'center', background: '#fafafa' }}>
-          <div style={{ fontSize: 12, color: '#999', marginBottom: 4 }}>Thank you for choosing Masterliqours!</div>
+          <div style={{ fontSize: 12, color: '#999', marginBottom: 4 }}>Thank you for choosing Masterliqours</div>
           <div style={{ fontSize: 11, color: '#bbb' }}>www.masterliqours.my · hello@masterliqours.my</div>
           <div style={{ fontSize: 10, color: '#ccc', marginTop: 8 }}>
             This is an electronic receipt. For queries, contact your agent or email us.

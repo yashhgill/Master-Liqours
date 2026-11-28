@@ -89,7 +89,7 @@ const ProductDetail = () => {
       try { await navigator.share({ title: product.name, text, url }); } catch {}
     } else {
       await navigator.clipboard.writeText(url);
-      setShareMsg('Link copied!');
+      setShareMsg('Link copied');
       setTimeout(() => setShareMsg(''), 2000);
     }
   };
@@ -177,7 +177,7 @@ const ProductDetail = () => {
                     <span className="display-mega neon-pink-text" style={{fontSize:'4rem',lineHeight:1}}>RM{effectivePrice.toFixed(2)}</span>
                     <div className="flex flex-col">
                       <span className="text-white/40 line-through text-2xl leading-none">RM{strikePrice.toFixed(2)}</span>
-                      <span className="text-[#39ff14] font-bold text-sm mt-1">SAVE {discountPct}% — flash sale on lah!</span>
+                      <span className="text-[#39ff14] font-bold text-sm mt-1">Save {discountPct}%, flash sale on now</span>
                     </div>
                   </div>
                 ) : (
@@ -201,7 +201,7 @@ const ProductDetail = () => {
               <>
                 {/* Qty */}
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="text-xs uppercase tracking-[0.2em] text-white/50">Qty</div>
+                  <div className="text-xs tracking-[0.02em] text-white/50">Qty</div>
                   <div className="flex items-center gap-2 bg-[#121212] border border-white/10 rounded-full p-1">
                     <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center"><FaMinus size={12} /></button>
                     <div className="font-display text-2xl min-w-[40px] text-center">{qty}</div>

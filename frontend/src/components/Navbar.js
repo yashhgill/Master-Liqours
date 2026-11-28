@@ -4,8 +4,7 @@ import axios from 'axios';
 import { useAuth, useCart } from '../context';
 import {
   FaSearch, FaShoppingBag, FaUser, FaBars, FaTimes, FaSignOutAlt, FaChevronDown,
-  FaBoxOpen, FaHeart, FaHistory, FaChartLine, FaTruck,
-} from 'react-icons/fa';
+  FaBoxOpen, FaHeart, FaHistory, FaChartLine, FaTruck, FaTrophy } from 'react-icons/fa';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 // Fallback if API is unavailable
@@ -146,14 +145,14 @@ const Navbar = () => {
               )}
               <div className="flex-1" />
               <span className="text-[10px] text-white/30 normal-case tracking-normal">
-                Signed in as {user?.role === 'master_admin' ? '👑 Boss' : user?.role === 'super_admin' ? '⚡ Admin' : '🧑‍💼 Staff'}
+                Signed in as {user?.role === 'master_admin' ? 'owner' : user?.role === 'super_admin' ? 'admin' : 'staff'}
               </span>
             </>
           ) : (
             // Customer nav
             <>
               <Link to="/products?promo=1" className="text-[#ff007f] hover:text-[#39ff14] transition-colors" data-testid="nav-promotions">Promotions</Link>
-              <Link to="/products?sort=trending" className="hover:text-[#ffd700] transition-colors">🔥 Best Sellers</Link>
+              <Link to="/products?sort=trending" className="hover:text-[#ffd700] transition-colors">Best Sellers</Link>
               <Link to="/products" className="hover:text-[#ffd700] transition-colors" data-testid="nav-all-products">All Products</Link>
               <div className="relative"
                 onMouseEnter={() => setCatOpen(true)}
@@ -174,7 +173,7 @@ const Navbar = () => {
               </div>
               <Link to="/bulk-order" className="hover:text-[#ffd700] transition-colors">Bulk Order</Link>
               <div className="flex-1" />
-              {user && <Link to="/dashboard" className="text-[#ffd700] hover:text-[#39ff14] transition-colors">🏆 Rewards</Link>}
+              {user && <Link to="/dashboard" className="text-[#ffd700] hover:text-[#39ff14] transition-colors">Rewards</Link>}
             </>
           )}
         </div>
@@ -232,7 +231,7 @@ const Navbar = () => {
                       </Link>
                       <Link to="/dashboard?tab=rewards" onClick={() => setOpen(false)}
                         className="flex items-center gap-2 py-2 px-3 bg-[#111] rounded-xl text-sm text-white/70">
-                        🏆 Rewards
+                        <FaTrophy size={12} /> Rewards
                       </Link>
                       <Link to="/cart" onClick={() => setOpen(false)}
                         className="flex items-center gap-2 py-2 px-3 bg-[#111] rounded-xl text-sm text-white/70">
@@ -244,18 +243,18 @@ const Navbar = () => {
 
                 <Link to="/products?sort=trending" onClick={() => setOpen(false)}
                   className="flex items-center gap-3 py-3 border-b border-white/5 text-sm font-bold">
-                  🔥 Best Sellers
+                  Best Sellers
                 </Link>
                 <Link to="/products?promo=1" onClick={() => setOpen(false)}
                   className="flex items-center gap-3 py-3 border-b border-white/5 text-[#ff007f] font-bold uppercase text-sm tracking-wider">
-                  🎯 Promotions
+                  Promotions
                 </Link>
                 <Link to="/products" onClick={() => setOpen(false)}
                   className="flex items-center gap-3 py-3 border-b border-white/5 uppercase font-bold text-sm tracking-wider">
                   All Products
                 </Link>
                 <div className="py-2">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/30 mb-2">Categories</div>
+                  <div className="text-[10px] tracking-[0.02em] text-white/30 mb-2">Categories</div>
                   <div className="grid grid-cols-3 gap-1">
                     {categories.map((c) => (
                       <Link key={c} to={`/products?category=${encodeURIComponent(c)}`} onClick={() => setOpen(false)}

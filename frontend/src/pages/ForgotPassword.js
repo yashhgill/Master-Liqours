@@ -24,10 +24,10 @@ const ForgotPassword = () => {
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 24px', background: '#030303', position: 'relative' }}>
       <div style={{ position: 'absolute', width: 500, height: 500, top: '50%', left: '50%', transform: 'translate(-50%,-50%)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,0,127,0.07), transparent 65%)', filter: 'blur(100px)' }} />
       <div style={{ width: '100%', maxWidth: 420, position: 'relative', zIndex: 2 }}>
-        <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'rgba(255,255,255,0.35)', textDecoration: 'none', marginBottom: 36, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+        <Link to="/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'rgba(255,255,255,0.35)', textDecoration: 'none', marginBottom: 36, letterSpacing: '0.02em' }}>
           <FaArrowLeft size={11} /> Back to Sign In
         </Link>
-        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(255,215,0,0.7)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,215,0,0.7)', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 20, height: 1, background: '#ffd700', display: 'inline-block' }} /> Forgot Password
         </div>
         <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 48, letterSpacing: '0.02em', lineHeight: 1, marginBottom: 12 }}>RESET ACCESS.</div>
@@ -38,7 +38,7 @@ const ForgotPassword = () => {
 
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
-            <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Email Address</label>
+            <label style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.02em', color: 'rgba(255,255,255,0.4)', display: 'block', marginBottom: 8 }}>Email Address</label>
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="your@email.com"
               style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14, padding: '14px 18px', color: '#fff', fontSize: 15, outline: 'none' }}
               onFocus={e => e.target.style.borderColor = 'rgba(255,0,127,0.6)'}

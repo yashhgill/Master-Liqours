@@ -127,28 +127,28 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
 
       {cardState === 'available' && (
         <div className="absolute top-4 z-10" style={{ left: badgeInset }}>
-          <div className="bg-[#39ff1420] border border-[#39ff14] text-[#39ff14] text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
+          <div className="bg-[#39ff1420] border border-[#39ff14] text-[#39ff14] text-[10px] font-black px-3 py-1.5 rounded-full tracking-[0.02em]">
             In Stock
           </div>
         </div>
       )}
       {cardState === 'preorder' && (
         <div className="absolute top-4 z-10" style={{ left: badgeInset }}>
-          <div className="bg-[#ffd70020] border border-[#ffd700] text-[#ffd700] text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
+          <div className="bg-[#ffd70020] border border-[#ffd700] text-[#ffd700] text-[10px] font-black px-3 py-1.5 rounded-full tracking-[0.02em]">
             Pre-order
           </div>
         </div>
       )}
       {cardState === 'oos' && (
         <div className="absolute top-4 z-10" style={{ left: badgeInset }}>
-          <div className="bg-black/90 text-white/80 text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest border border-white/30">
+          <div className="bg-black/90 text-white/80 text-[10px] font-black px-3 py-1.5 rounded-full tracking-[0.02em] border border-white/30">
             Unavailable
           </div>
         </div>
       )}
       {cardState === 'available' && stockLevel > 0 && stockLevel <= 5 && (
         <div className="absolute top-4 z-10" style={{ left: badgeInset }}>
-          <div className="bg-[#ffd70015] border border-[#ffd700]/60 text-[#ffd700] text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest">
+          <div className="bg-[#ffd70015] border border-[#ffd700]/60 text-[#ffd700] text-[10px] font-black px-3 py-1.5 rounded-full tracking-[0.02em]">
             Only {stockLevel} left
           </div>
         </div>
@@ -172,7 +172,7 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
         {/* Flash countdown */}
         {countdown && cardState === 'available' && (
           <div className="absolute bottom-0 left-0 right-0 bg-black/85 backdrop-blur-sm text-white px-3 py-2 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] font-bold text-[#39ff14]">
+            <div className="flex items-center gap-1.5 text-[10px] tracking-[0.02em] font-bold text-[#39ff14]">
               <FaClock size={10} /> Ends in
             </div>
             <div className="flex items-center gap-1 font-display text-base leading-none">
@@ -189,7 +189,7 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
 
       {/* Card body */}
       <div className="p-5 flex flex-col flex-1">
-        <div className="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-bold mb-2">{product.category}</div>
+        <div className="text-[10px] tracking-[0.02em] text-gray-400 font-bold mb-2">{product.category}</div>
         <h3 className="font-display text-xl uppercase leading-tight mb-3 line-clamp-2 group-hover:text-[#ff007f] transition-colors flex-1">
           {product.name}
         </h3>

@@ -69,7 +69,7 @@ const SignInPrompt = () => {
         </p>
         <div style={{ display: 'flex', gap: 8 }}>
           <Link to="/register" onClick={dismiss}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'linear-gradient(135deg,#ff007f,#c8005a)', color: '#fff', padding: '8px 14px', borderRadius: 50, fontWeight: 800, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none' }}>
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'linear-gradient(135deg,#ff007f,#c8005a)', color: '#fff', padding: '8px 14px', borderRadius: 50, fontWeight: 800, fontSize: 11, letterSpacing: '0.02em', textDecoration: 'none' }}>
             Sign up <FaArrowRight size={10} />
           </Link>
           <Link to="/login" onClick={dismiss}

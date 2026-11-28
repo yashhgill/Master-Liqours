@@ -1,22 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { FaChartLine, FaBoxOpen, FaClock, FaBolt, FaArrowUp, FaArrowDown, FaTrophy } from 'react-icons/fa';
+import { FaArrowUp, FaArrowDown } from 'react-icons/fa';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-const Stat = ({ label, value, color, icon: Icon, sub, trend }) => (
-  <div style={{ padding: '20px 22px', border: `1px solid ${color}22`, borderRadius: 20, background: `${color}08`, transition: 'all 0.3s' }}
-    onMouseEnter={e => e.currentTarget.style.borderColor = `${color}44`}
-    onMouseLeave={e => e.currentTarget.style.borderColor = `${color}22`}>
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-      <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.4)' }}>{label}</div>
-      <Icon size={14} style={{ color }} />
-    </div>
-    <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 38, letterSpacing: '-0.01em', color, textShadow: `0 0 20px ${color}55`, lineHeight: 1 }}>{value}</div>
+const Stat = ({ label, value, accent, sub, trend }) => (
+  <div style={{ padding: 20, border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, background: 'rgba(255,255,255,0.03)' }}>
+    <div style={{ fontSize: 12, fontWeight: 500, color: 'rgba(255,255,255,0.55)', marginBottom: 8 }}>{label}</div>
+    <div className="tabular-nums" style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 36, color: accent ? '#ff007f' : '#fff', lineHeight: 1 }}>{value}</div>
     {sub && (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 8, fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 8, fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>
         {trend === 'up' && <FaArrowUp size={9} style={{ color: '#39ff14' }} />}
-        {trend === 'down' && <FaArrowDown size={9} style={{ color: '#ff007f' }} />}
+        {trend === 'down' && <FaArrowDown size={9} style={{ color: '#ff5c8a' }} />}
         {sub}
       </div>
     )}
@@ -25,22 +20,20 @@ const Stat = ({ label, value, color, icon: Icon, sub, trend }) => (
 
 // Simple bar chart — no external lib needed
 const BarChart = ({ data }) => {
-  if (!data || data.length === 0) return null;
+  if (!data || data.length === 0) return <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: 13 }}>No sales in the last 7 days</div>;
   const max = Math.max(...data.map(d => d.revenue), 1);
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 100, padding: '0 4px' }}>
+    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120, padding: '0 4px' }}>
       {data.map((d, i) => (
         <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-          <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', whiteSpace: 'nowrap' }}>
+          <div className="tabular-nums" style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', whiteSpace: 'nowrap' }}>
             {d.revenue > 0 ? `RM${d.revenue >= 1000 ? (d.revenue/1000).toFixed(1)+'k' : d.revenue}` : '—'}
           </div>
-          <div style={{ width: '100%', borderRadius: '4px 4px 0 0', transition: 'height 0.5s', minHeight: 2,
-            height: `${Math.max(2, (d.revenue / max) * 72)}px`,
-            background: i === data.length - 1
-              ? 'linear-gradient(180deg, #ff007f, #c8005a)'
-              : 'rgba(255,255,255,0.12)'
+          <div style={{ width: '100%', borderRadius: '4px 4px 0 0', minHeight: 2,
+            height: `${Math.max(2, (d.revenue / max) * 88)}px`,
+            background: i === data.length - 1 ? '#ff007f' : 'rgba(255,255,255,0.14)'
           }} />
-          <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.35)', whiteSpace: 'nowrap' }}>{d.date}</div>
+          <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', whiteSpace: 'nowrap' }}>{d.date}</div>
         </div>
       ))}
     </div>
@@ -63,7 +56,7 @@ const OverviewTab = () => {
 
   if (!a) return (
     <div className="grid grid-cols-2 sm:grid-cols-4" style={{ gap: 12 }}>
-      {[1,2,3,4].map(i => <div key={i} style={{ height: 100, borderRadius: 20, background: 'rgba(255,255,255,0.04)', animation: 'pulse 1.5s ease-in-out infinite' }} />)}
+      {[1,2,3,4].map(i => <div key={i} style={{ height: 100, borderRadius: 16, background: 'rgba(255,255,255,0.04)' }} />)}
     </div>
   );
 
@@ -76,41 +69,38 @@ const OverviewTab = () => {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4" style={{ gap: 12 }}>
-        <Stat label="Total Revenue" value={`RM${(a.total_sales||0).toLocaleString('en-MY', {minimumFractionDigits:0, maximumFractionDigits:0})}`} color="#ff007f" icon={FaChartLine}
-          sub={`Yesterday: RM${(a.yesterday_sales||0).toFixed(0)}`}
+        <Stat label="Total revenue" accent value={`RM${Math.round(a.total_sales||0).toLocaleString('en-MY')}`}
+          sub="All time, excluding cancelled orders" />
+        <Stat label="Today's sales" value={`RM${Math.round(a.today_sales||0).toLocaleString('en-MY')}`}
+          sub={todayVsYest !== null ? `${todayVsYest > 0 ? '+' : ''}${todayVsYest}% vs yesterday` : `RM${Math.round(a.yesterday_sales||0).toLocaleString('en-MY')} yesterday`}
           trend={todayVsYest > 0 ? 'up' : todayVsYest < 0 ? 'down' : null} />
-        <Stat label="Today's Sales" value={`RM${(a.today_sales||0).toFixed(0)}`} color="#ffd700" icon={FaBolt}
-          sub={todayVsYest ? `${todayVsYest > 0 ? '+' : ''}${todayVsYest}% vs yesterday` : 'First day!'}
-          trend={todayVsYest > 0 ? 'up' : todayVsYest < 0 ? 'down' : null} />
-        <Stat label="Total Orders" value={a.total_orders||0} color="#00f0ff" icon={FaBoxOpen}
-          sub={`Today: ${a.today_orders||0} orders`} />
-        <Stat label="Pending" value={a.pending_orders||0} color={a.pending_orders > 10 ? '#ff007f' : '#ffd700'} icon={FaClock}
-          sub={a.pending_orders > 0 ? 'Need attention boss!' : 'All clear!'} />
+        <Stat label="Total orders" value={(a.total_orders||0).toLocaleString('en-MY')}
+          sub={`${a.today_orders||0} today`} />
+        <Stat label="Pending orders" value={a.pending_orders||0}
+          sub={a.pending_orders > 0 ? 'Waiting to be confirmed' : 'Nothing waiting'} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: 16 }}>
 
         {/* Revenue chart */}
-        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '20px 24px' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 16 }}>Revenue — Last 7 Days</div>
+        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: 20 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 16 }}>Revenue, last 7 days</div>
           <BarChart data={a.daily_revenue || []} />
         </div>
 
         {/* Top products */}
-        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '20px 24px' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 16, display:'flex', alignItems:'center', gap: 8 }}>
-            <FaTrophy size={10} style={{ color: '#ffd700' }} /> Top Products
-          </div>
+        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: 20 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 16 }}>Top bottles, last 30 days</div>
           {(a.top_products || []).length === 0
-            ? <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 13 }}>No sales data yet lah.</div>
+            ? <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 13 }}>No sales yet</div>
             : (a.top_products || []).map((p, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 18, color: i===0?'#ffd700':i===1?'rgba(255,255,255,0.5)':'rgba(255,255,255,0.3)', width: 20 }}>#{i+1}</div>
+                <div className="tabular-nums" style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', width: 20 }}>{i+1}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{p.sold} units sold</div>
+                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>{p.sold} sold</div>
                 </div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#ff007f', flexShrink: 0 }}>RM{p.price}</div>
+                <div className="tabular-nums" style={{ fontSize: 13, fontWeight: 500, color: 'rgba(255,255,255,0.8)', flexShrink: 0 }}>RM{Math.round(p.price)}</div>
               </div>
             ))
           }
@@ -120,8 +110,8 @@ const OverviewTab = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: 16 }}>
 
         {/* Sales by staff */}
-        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '20px 24px' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 16 }}>Sales by Staff</div>
+        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: 20 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 16 }}>Sales by staff</div>
           {(a.staff_sales || []).length === 0
             ? <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 13 }}>No staff sales yet.</div>
             : (a.staff_sales || []).sort((x,y)=>(y.sales||0)-(x.sales||0)).map((s, i) => (
@@ -130,17 +120,17 @@ const OverviewTab = () => {
                   <div style={{ fontWeight: 700, fontSize: 14 }}>{s.name}</div>
                   <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{s.orders || 0} orders</div>
                 </div>
-                <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 22, color: '#ff007f' }}>RM{(s.sales||0).toFixed(0)}</div>
+                <div className="tabular-nums" style={{ fontSize: 15, fontWeight: 500, color: '#fff' }}>RM{Math.round(s.sales||0).toLocaleString('en-MY')}</div>
               </div>
             ))
           }
         </div>
 
         {/* Recent orders */}
-        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 20, padding: '20px 24px' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginBottom: 16 }}>Recent Orders</div>
+        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: 20 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 16 }}>Recent orders</div>
           {orders.length === 0
-            ? <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 13 }}>No orders yet boss.</div>
+            ? <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 13 }}>No orders yet</div>
             : orders.slice(0, 8).map((o) => (
               <div key={o.order_id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 14, marginBottom: 8 }} data-testid="overview-order-row">
                 <div>
@@ -148,8 +138,8 @@ const OverviewTab = () => {
                   <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{new Date(o.created_at).toLocaleDateString('en-MY')}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontFamily: "'Bebas Neue',sans-serif", fontSize: 20, color: '#ff007f' }}>RM{o.total.toFixed(0)}</div>
-                  <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', color: o.status==='delivered'?'#39ff14':o.status==='cancelled'?'#ff007f':'#ffd700' }}>{o.status}</span>
+                  <div className="tabular-nums" style={{ fontSize: 15, fontWeight: 500, color: '#fff' }}>RM{Math.round(o.total).toLocaleString('en-MY')}</div>
+                  <span style={{ fontSize: 12, fontWeight: 500, color: o.status==='delivered'?'#39ff14':o.status==='cancelled'?'#ff5c8a':'#ffd27a' }}>{o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span>
                 </div>
               </div>
             ))
