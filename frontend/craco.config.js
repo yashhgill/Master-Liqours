@@ -2,6 +2,18 @@
 const path = require("path");
 require("dotenv").config();
 
+// Public defaults for builds that don't set their own variables (Cloudflare
+// preview branches). Production sets these in Cloudflare, which always wins.
+const PUBLIC_DEFAULTS = {
+  REACT_APP_BACKEND_URL: "https://master-liqours-sg.onrender.com",
+  REACT_APP_BOSS_NAME: "Jojo",
+  REACT_APP_DOMAIN: "masterliqours.my",
+  REACT_APP_PREORDER_WHATSAPP: "60182085097",
+};
+for (const [k, v] of Object.entries(PUBLIC_DEFAULTS)) {
+  if (!process.env[k]) process.env[k] = v;
+}
+
 // Check if we're in development/preview mode (not production build)
 // Craco sets NODE_ENV=development for start, NODE_ENV=production for build
 const isDevServer = process.env.NODE_ENV !== "production";
