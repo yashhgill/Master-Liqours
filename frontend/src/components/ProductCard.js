@@ -115,7 +115,7 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
       data-testid={`product-card-${product.product_id}`}
     >
       {/* Flash sale badge */}
-      {hasDiscount && cardState === 'available' && (
+      {hasDiscount && cardState !== 'oos' && (
         <div className="absolute top-4 right-4 z-10">
           <div className="bg-[#ff007f] text-white text-xs font-black px-3 py-1.5 rounded-full flex items-center gap-1 shadow-lg">
             <FaBolt size={10} /> -{discountPct}%
@@ -170,7 +170,7 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
         )}
 
         {/* Flash countdown */}
-        {countdown && cardState === 'available' && (
+        {countdown && cardState !== 'oos' && (
           <div className="absolute bottom-0 left-0 right-0 bg-black/85 backdrop-blur-sm text-white px-3 py-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-[10px] tracking-[0.02em] font-bold text-[#39ff14]">
               <FaClock size={10} /> Ends in
@@ -196,12 +196,12 @@ const ProductCard = ({ product, flashSale, totalStock, badgeInset = 16 }) => {
 
         <div className="flex items-end justify-between gap-2 mt-auto flex-wrap">
           <div>
-            {hasDiscount && cardState === 'available' && (
+            {hasDiscount && cardState !== 'oos' && (
               <div className="text-xs text-gray-400 line-through">RM{(originalPrice || product.price).toFixed(2)}</div>
             )}
             <div className={`font-display text-3xl ${cardState !== 'available' ? 'text-gray-500' : 'text-[#ff007f]'}`}>
               {cardState === 'preorder' ? (
-                <span className="text-[#ffd700]">RM{product.price?.toFixed(2)} <span className="text-xs font-normal opacity-70">est.</span></span>
+                <span className="text-[#ffd700]">RM{Number(price ?? product.price).toFixed(2)} <span className="text-xs font-normal opacity-70">est.</span></span>
               ) : (
                 `RM${price.toFixed(2)}`
               )}

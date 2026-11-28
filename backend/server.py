@@ -705,6 +705,25 @@ async def get_product(product_id: str, db: AsyncSession = Depends(get_db)):
     has_stock = stock_check.first() is not None
     out = ProductResponse.model_validate(product, from_attributes=True).model_dump()
     out["is_preorder"] = not has_stock
+    # Show the live flash-sale price (same as the product list), so the page
+    # title, Google snippet and share text use the price customers pay.
+    from models import FlashSale
+    from datetime import datetime as _dt
+    _now = _dt.utcnow()
+    sale = (await db.execute(
+        select(FlashSale.discount_percentage).where(
+            FlashSale.product_id == product_id,
+            FlashSale.is_active == True,
+            FlashSale.start_time <= _now,
+            FlashSale.end_time >= _now,
+        ).limit(1)
+    )).first()
+    pct = sale[0] if sale else None
+    if pct and 0 < pct < 100:
+        out["original_price"] = float(product.price)
+        out["price"] = round(product.price * (1 - pct / 100), 2)
+    elif out.get("original_price") is not None and out["original_price"] <= out["price"]:
+        out["original_price"] = None
     return out
 
 @api_router.get("/my-unavailable-products")
@@ -805,6 +824,16 @@ async def get_active_flash_sales(db: AsyncSession = Depends(get_db)):
         select(Product).options(noload("*")).where(Product.product_id.in_(product_ids))
     )
     products_by_id = {p.product_id: p for p in prod_result.scalars().all()}
+    # Pre-order means "nobody has stock", same rule as the product list and
+    # product page. The old is_preorder column is a stale manual flag.
+    from models import Stock as StockModel
+    stock_result = await db.execute(
+        select(StockModel.product_id).where(
+            StockModel.product_id.in_(product_ids),
+            StockModel.quantity > 0,
+        ).distinct()
+    )
+    in_stock_ids = {row[0] for row in stock_result.all()}
     out = []
     for s in sales:
         prod = products_by_id.get(s.product_id)
@@ -829,7 +858,7 @@ async def get_active_flash_sales(db: AsyncSession = Depends(get_db)):
                     "image_url": prod.image_url,
                     "is_active": prod.is_active,
                     "description": prod.description,
-                    "is_preorder": prod.is_preorder,
+                    "is_preorder": prod.product_id not in in_stock_ids,
                     "created_at": prod.created_at.isoformat() if prod.created_at else None,
                 },
             })
