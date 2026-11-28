@@ -891,7 +891,8 @@ async def startup():
                 # Migrate new columns that create_all skips on existing tables
                 from sqlalchemy import text as _text
                 _migrations = [
-                    "ALTER TABLE hero_banners ADD COLUMN IF NOT EXISTS starts_at TIMESTAMP",
+                    "ALTER TABLE stocks ADD COLUMN IF NOT EXISTS hidden BOOLEAN DEFAULT FALSE",
+                "ALTER TABLE hero_banners ADD COLUMN IF NOT EXISTS starts_at TIMESTAMP",
                     "ALTER TABLE hero_banners ADD COLUMN IF NOT EXISTS ends_at TIMESTAMP",
                     "ALTER TABLE hero_banners ADD COLUMN IF NOT EXISTS countdown_to TIMESTAMP",
                     "ALTER TABLE products ADD COLUMN IF NOT EXISTS sales_count INTEGER DEFAULT 0 NOT NULL",

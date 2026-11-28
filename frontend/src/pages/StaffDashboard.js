@@ -6,7 +6,7 @@ import { subscribeStaffToPush } from '../lib/pwa';
 import { toast } from '../lib/toast';
 import {
   FaCheck, FaSpinner, FaTruck, FaBoxOpen, FaTimes, FaPlus, FaRobot, FaPaperPlane,
-  FaMinus, FaEdit, FaRandom, FaWhatsapp, FaBox, FaEnvelope
+  FaMinus, FaEdit, FaRandom, FaWhatsapp, FaBox, FaEnvelope, FaSearch, FaTrashAlt
 } from 'react-icons/fa';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -427,6 +427,8 @@ const StaffDashboard = () => {
   const { user } = useAuth();
   const [orders, setOrders] = useState([]);
   const [stock, setStock] = useState([]);
+  const [stockSearch, setStockSearch] = useState('');
+  const [removingStock, setRemovingStock] = useState(null);
   const [products, setProducts] = useState([]);
   const [allStaff, setAllStaff] = useState([]);
   const [filter, setFilter] = useState('');
@@ -654,6 +656,41 @@ const StaffDashboard = () => {
             </button>
           </div>
 
+          {stock.length > 0 && (() => {
+            const soldOut = stock.filter(s => s.quantity <= 0).length;
+            return (
+              <div className="flex flex-col sm:flex-row gap-2 mb-4">
+                <div className="relative flex-1">
+                  <FaSearch size={12} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
+                  <input value={stockSearch} onChange={e => setStockSearch(e.target.value)}
+                    placeholder="Search your stock"
+                    className="w-full bg-[#0a0a0a] border border-white/10 rounded-full pl-9 pr-9 py-2.5 text-sm text-white placeholder-white/30 focus:border-[#00f0ff] outline-none" />
+                  {stockSearch && (
+                    <button onClick={() => setStockSearch('')} aria-label="Clear search"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white">
+                      <FaTimes size={11} />
+                    </button>
+                  )}
+                </div>
+                {soldOut > 0 && (
+                  <button disabled={removingStock === 'all'} onClick={() => {
+                    setRemovingStock('all');
+                    axios.post(`${API}/staff/my-stock/remove-sold-out`, {}, { withCredentials: true })
+                      .then(r => {
+                        setStock(st => st.filter(it => it.quantity > 0));
+                        toast(`Removed ${r.data?.count ?? soldOut} sold-out item${(r.data?.count ?? soldOut) === 1 ? '' : 's'}. They come back when you add stock.`, 'success');
+                      })
+                      .catch(() => toast('Could not remove sold-out items', 'error'))
+                      .finally(() => setRemovingStock(null));
+                  }}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[#ff007f40] text-[#ff007f] text-xs font-bold hover:bg-[#ff007f10] transition-all disabled:opacity-50 shrink-0">
+                    <FaTrashAlt size={10} /> Remove sold out ({soldOut})
+                  </button>
+                )}
+              </div>
+            );
+          })()}
+
           {stock.length === 0 ? (
             <div className="text-center py-12">
               <FaBox size={32} className="text-white/20 mx-auto mb-3" />
@@ -662,7 +699,11 @@ const StaffDashboard = () => {
             </div>
           ) : (
             <div className="space-y-2">
-              {stock.map(s => (
+              {(() => {
+                const q = stockSearch.trim().toLowerCase();
+                const shown = q ? stock.filter(s => `${s.product_name || ''} ${s.category || ''}`.toLowerCase().includes(q)) : stock;
+                if (shown.length === 0) return <div className="text-center text-white/40 text-sm py-8">Nothing in your stock matches "{stockSearch}".</div>;
+                return shown.map(s => (
                 <div key={s.stock_id}
                   className={`bg-[#0a0a0a] border rounded-xl p-4 flex items-center justify-between gap-4 transition-all ${
                     s.quantity === 0 ? 'border-[#ff007f30]' : s.quantity <= 2 ? 'border-[#ffd70030]' : 'border-white/5'
@@ -703,10 +744,30 @@ const StaffDashboard = () => {
                       className="text-white/30 hover:text-[#00f0ff] transition-colors" title="Set exact quantity">
                       <FaEdit size={14} />
                     </button>
+
+                    {s.quantity <= 0 && (
+                      <button disabled={removingStock === s.stock_id} onClick={() => {
+                        setRemovingStock(s.stock_id);
+                        axios.post(`${API}/staff/my-stock/${s.stock_id}/remove`, {}, { withCredentials: true })
+                          .then(() => {
+                            setStock(st => st.filter(it => it.stock_id !== s.stock_id));
+                            toast(`${s.product_name} removed. It comes back when you add stock.`, 'success');
+                          })
+                          .catch(e => toast(e.response?.data?.detail || 'Could not remove', 'error'))
+                          .finally(() => setRemovingStock(null));
+                      }}
+                        className="text-white/30 hover:text-[#ff007f] transition-colors disabled:opacity-40" title="Remove from My Stock">
+                        <FaTrashAlt size={13} />
+                      </button>
+                    )}
                   </div>
                 </div>
-              ))}
+                ));
+              })()}
             </div>
+          )}
+          {stock.length > 0 && (
+            <div className="text-[11px] text-white/30 mt-4">Removed bottles reappear here automatically once you add stock for them again.</div>
           )}
         </div>
       )}

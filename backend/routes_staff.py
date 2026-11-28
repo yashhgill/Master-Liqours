@@ -116,6 +116,8 @@ async def get_my_stock(user: User = Depends(get_current_user), db: AsyncSession 
         select(Stock, Product)
         .join(Product, Stock.product_id == Product.product_id)
         .where(Stock.staff_id == staff.staff_id)
+        .where((Stock.hidden == False) | (Stock.hidden.is_(None)) | (Stock.quantity > 0))  # noqa: E712
+        .order_by(Product.name)
     )
     items = []
     for stock, product in r.all():
@@ -182,6 +184,7 @@ async def add_my_stock(
 
     if stock:
         stock.quantity += payload.quantity
+        stock.hidden = False
     else:
         stock = Stock(
             stock_id=str(uuid.uuid4()),
@@ -226,8 +229,48 @@ async def update_my_stock(
         raise HTTPException(status_code=400, detail="Quantity can't be negative lah")
 
     stock.quantity = payload.quantity
+    if payload.quantity > 0:
+        stock.hidden = False
     await db.commit()
     return {"message": "Stock updated", "stock_id": stock_id, "quantity": payload.quantity}
+
+
+@router.post("/my-stock/{stock_id}/remove")
+async def remove_my_stock(
+    stock_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Take a sold-out bottle off the staff member's My Stock list.
+    Only allowed at 0 so no bottles disappear. It comes back automatically when
+    stock is added again (Add Stock, a +, or a cancelled order returning bottles)."""
+    staff = await _staff_record_for(user, db)
+    stock = (await db.execute(
+        select(Stock).where(Stock.stock_id == stock_id, Stock.staff_id == staff.staff_id)
+    )).scalar_one_or_none()
+    if not stock:
+        raise HTTPException(status_code=404, detail="Stock item not found")
+    if (stock.quantity or 0) > 0:
+        raise HTTPException(status_code=400, detail="Only sold-out bottles can be removed. Set the quantity to 0 first.")
+    stock.hidden = True
+    await db.commit()
+    return {"message": "Removed from My Stock", "stock_id": stock_id}
+
+
+@router.post("/my-stock/remove-sold-out")
+async def remove_all_sold_out(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Take every sold-out bottle off My Stock in one go."""
+    staff = await _staff_record_for(user, db)
+    rows = (await db.execute(
+        select(Stock).where(Stock.staff_id == staff.staff_id, Stock.quantity <= 0)
+    )).scalars().all()
+    for r in rows:
+        r.hidden = True
+    await db.commit()
+    return {"message": "Removed sold-out bottles", "count": len(rows)}
 
 
 class TransferOrderPayload(BaseModel):

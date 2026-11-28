@@ -131,6 +131,10 @@ class Stock(Base):
     staff_id = Column(String(36), ForeignKey('staff.staff_id', ondelete='SET NULL'), nullable=True, index=True)
     warehouse_id = Column(String(36), ForeignKey('warehouses.warehouse_id', ondelete='SET NULL'), nullable=True, index=True)
     quantity = Column(Integer, default=0)
+    # Staff can tidy sold-out bottles off their "My Stock" list. The row is kept
+    # (cancelled orders may still return bottles to it) and reappears as soon as
+    # it has stock again.
+    hidden = Column(Boolean, default=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
 
     product = relationship('Product', back_populates='stock')

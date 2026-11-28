@@ -41,6 +41,8 @@ async def _give_back_stock(db, order, item):
         return 0
     given = int(item.stock_deducted or 0)
     row.quantity += given
+    if given > 0:
+        row.hidden = False  # back in stock, so it shows on My Stock again
     item.stock_deducted = 0
     item.stock_id = None
     return given
