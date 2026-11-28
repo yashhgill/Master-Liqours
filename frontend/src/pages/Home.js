@@ -332,7 +332,7 @@ const Home = () => {
         const words = (b.title || 'PREMIUM DROPS').toUpperCase().split(' ');
         const mid = Math.max(1, Math.ceil(words.length / 2));
         return {
-          eyebrow: 'KL & Klang Valley · Premium Drops',
+          eyebrow: 'KL & Klang Valley, premium drops',
           title: words.slice(0, mid).join(' '),
           title2: words.slice(mid).join(' ') || 'DELIVERED.',
           sub: b.subtitle || '',
@@ -641,7 +641,7 @@ const Home = () => {
       {flashSales.length > 0 && (
         <section className="py-20" style={{ background: 'linear-gradient(180deg, #030303 0%, #080008 50%, #030303 100%)' }}>
           <Slider
-            eyebrow="Limited Time"
+            eyebrow="Limited time"
             title={<><span style={{ color: '#ff007f' }}>Flash</span> Sales</>}
             viewAllLink="/products"
             items={flashSales}
@@ -653,7 +653,7 @@ const Home = () => {
       {/* ═══ CATEGORIES ═══ */}
       <section className="py-20" style={{ background: '#030303' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="sec-eyebrow mb-3">What's Your Vibe</div>
+          <div className="sec-eyebrow mb-3">What's your vibe</div>
           <h2 className="sec-title mb-10">Shop by <span style={{ color: '#ffd700', textShadow: '0 0 30px rgba(255,215,0,0.3)' }}>Category</span></h2>
           <CategoryGrid />
         </div>
@@ -663,7 +663,7 @@ const Home = () => {
       {mysteryDrops.length > 0 && (
         <section className="py-20" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(255,0,127,0.05) 0%, #030303 70%)' }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center mb-12">
-            <div className="sec-eyebrow justify-center mb-3">Admin Curated</div>
+            <div className="sec-eyebrow justify-center mb-3">Picked by us</div>
             <h2 className="sec-title">Mystery <span style={{ color: '#ff007f' }}>Drops</span></h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', maxWidth: 400, margin: '12px auto 0', fontSize: 14 }}>A hidden deal — revealed only to you. Tap to see today's secret bottle.</p>
           </div>
@@ -682,7 +682,7 @@ const Home = () => {
       {!newArrivalsDone && <SkeletonRow title="Available Now" />}
       {newArrivals.length > 0 && (
         <section className="py-20" style={{ background: 'linear-gradient(180deg, #030303, #050008)' }}>
-          <Slider eyebrow="In Stock · Ready to Deliver" title={<>Available <span style={{ color: '#00f0ff', textShadow: '0 0 30px rgba(0,240,255,0.4)' }}>Now</span></>} viewAllLink="/products?available=1" items={newArrivals} renderItem={(p) => <ProductCard product={p} />} />
+          <Slider eyebrow="In stock, ready to deliver" title={<>Available <span style={{ color: '#00f0ff', textShadow: '0 0 30px rgba(0,240,255,0.4)' }}>Now</span></>} viewAllLink="/products?available=1" items={newArrivals} renderItem={(p) => <ProductCard product={p} />} />
         </section>
       )}
 
@@ -690,7 +690,7 @@ const Home = () => {
       {!productsDone && <SkeletonRow title="Crowd Favourites" />}
       {products.length > 0 && (
         <section className="py-20" style={{ background: '#030303' }}>
-          <Slider eyebrow="Most Ordered" title={<>Crowd <span style={{ color: '#00f0ff', textShadow: '0 0 30px rgba(0,240,255,0.4)' }}>Favourites</span></>} viewAllLink="/products" items={products} renderItem={(p) => <ProductCard product={p} />} />
+          <Slider eyebrow="Most ordered" title={<>Crowd <span style={{ color: '#00f0ff', textShadow: '0 0 30px rgba(0,240,255,0.4)' }}>Favourites</span></>} viewAllLink="/products" items={products} renderItem={(p) => <ProductCard product={p} />} />
         </section>
       )}
 
@@ -705,7 +705,7 @@ const Home = () => {
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 600, height: 600, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,215,0,0.04), transparent 65%)', filter: 'blur(80px)', pointerEvents: 'none' }} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center mb-12">
-            <div className="sec-eyebrow justify-center mb-3">Members Only</div>
+            <div className="sec-eyebrow justify-center mb-3">Members only</div>
             <h2 className="sec-title">Drink More, <span style={{ color: '#39ff14', textShadow: '0 0 30px rgba(57,255,20,0.4)' }}>Earn More</span></h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', maxWidth: 440, margin: '12px auto 0', fontSize: 15 }}>Every order earns points. Climb the tier for exclusive perks lah.</p>
           </div>
@@ -735,7 +735,7 @@ const Home = () => {
       <section className="py-20" style={{ background: 'linear-gradient(180deg, #030303, #060006, #030303)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center mb-12">
-            <div className="sec-eyebrow justify-center mb-3">Simple Process</div>
+            <div className="sec-eyebrow justify-center mb-3">How it works</div>
             <h2 className="sec-title">Order → <span style={{ color: '#ff007f', textShadow: '0 0 30px rgba(255,0,127,0.4)' }}>WhatsApp</span> → Done.</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -793,7 +793,7 @@ const Home = () => {
         @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
         @keyframes scrollDot { 0%,100%{opacity:1;transform:translateY(0)} 50%{opacity:0;transform:translateY(4px)} }
         @keyframes mysteryBob { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-12px) rotate(5deg)} }
-        .sec-eyebrow { display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,215,0,0.9); }
+        .sec-eyebrow { display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0.01em;color:rgba(255,215,0,0.9); }
         .sec-eyebrow::before { content:'';width:24px;height:1px;background:linear-gradient(90deg,transparent,#ffd700); }
         .sec-title { font-family:'Bebas Neue','Inter',sans-serif;font-size:clamp(34px,5vw,58px);letter-spacing:0.02em;line-height:1; }
         .btn-fire { display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ff007f,#c8005a);color:#fff;font-size:12px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:17px 34px;border-radius:50px;text-decoration:none;box-shadow:0 0 36px rgba(255,0,127,0.45),inset 0 1px 0 rgba(255,255,255,0.15);transition:all 0.3s cubic-bezier(0.22,1,0.36,1); }
