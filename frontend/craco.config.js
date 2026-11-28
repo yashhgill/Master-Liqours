@@ -38,7 +38,14 @@ let webpackConfig = {
   eslint: {
     configure: {
       extends: ["plugin:react-hooks/recommended"],
+      plugins: ["react"],
+      env: { browser: true, es2022: true, node: true, jest: true },
+      parserOptions: { ecmaVersion: 2022, sourceType: "module", ecmaFeatures: { jsx: true } },
       rules: {
+        // Fail the build when a component or variable is used but never
+        // imported (e.g. a missing icon), instead of crashing for customers.
+        "react/jsx-no-undef": "error",
+        "no-undef": "error",
         "react-hooks/rules-of-hooks": "error",
         "react-hooks/exhaustive-deps": "warn",
       },

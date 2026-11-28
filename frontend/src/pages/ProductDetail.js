@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
-import { FaShoppingBag, FaArrowLeft, FaMinus, FaPlus, FaCheckCircle, FaWhatsapp, FaHeart, FaRegHeart, FaShare, FaSearch } from 'react-icons/fa';
+import { FaShoppingBag, FaArrowLeft, FaMinus, FaPlus, FaCheckCircle, FaWhatsapp, FaHeart, FaRegHeart, FaShare, FaSearch, FaTimes } from 'react-icons/fa';
 import { useCart, useAuth, DEFAULT_BOSS_WA as BOSS_WA } from '../context';
 import ProductCard from '../components/ProductCard';
 import useSeo, { prettyName } from '../seo/useSeo';
