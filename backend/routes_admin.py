@@ -247,6 +247,21 @@ async def create_product(
         await db.rollback()
         raise HTTPException(status_code=500, detail="Create product failed: — Internal error")
 
+@router.get("/products/hidden")
+async def list_hidden_products(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Products that are switched off (deleted, merged, or unticked Active), so
+    they can be found and turned back on."""
+    await require_role(user, UserRole.SUPER_ADMIN, UserRole.MASTER_ADMIN)
+    rows = (await db.execute(
+        select(Product).where(Product.is_active == False).order_by(Product.name)
+    )).scalars().all()
+    return [{"product_id": p.product_id, "name": p.name, "price": p.price,
+             "category": p.category, "image_url": p.image_url} for p in rows]
+
+
 @router.patch("/products/{product_id}", response_model=AdminProductResponse)
 async def update_product(
     product_id: str,

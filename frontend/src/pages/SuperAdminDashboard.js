@@ -986,7 +986,7 @@ const SuperAdminDashboard = () => {
     setEditingProduct(p.product_id);
     setProductForm({
       name: p.name || '', price: p.original_price || p.price || 0, description: p.description || '',
-      category: p.category || '', image_url: p.image_url || '', is_active: !!p.is_active,
+      category: p.category || '', image_url: p.image_url || '', is_active: p.is_active !== false,
       is_preorder: !!p.is_preorder,
       discount_price: p.original_price ? p.price : '',
       discount_days: 0, discount_hours: 0, discount_minutes: 0,
@@ -1007,7 +1007,7 @@ const SuperAdminDashboard = () => {
       description: p.description || '',
       category: p.category || '',
       image_url: p.image_url || '',
-      is_active: !!p.is_active,
+      is_active: p.is_active !== false,
       is_preorder: !!p.is_preorder,
       discount_price: '', discount_days: 0, discount_hours: 0, discount_minutes: 0,
     });
