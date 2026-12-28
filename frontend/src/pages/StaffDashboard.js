@@ -530,7 +530,7 @@ const StaffDashboard = () => {
 
       {/* Main content + AI sidebar */}
       <div className="flex flex-col lg:flex-row" style={{gap:20,alignItems:'flex-start'}}>
-      <div style={{flex:1,minWidth:0}}>
+      <div style={{flex:1,minWidth:0,width:'100%'}}>
 
       {/* Tab switcher */}
       <div style={{display:'flex',gap:8,marginBottom:20}}>
@@ -544,7 +544,7 @@ const StaffDashboard = () => {
 
       {/* ── ORDERS TAB ── */}
       {tab === 'orders' && (
-        <div style={{background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:24,padding:"20px 24px"}}>
+        <div className="p-3 sm:px-6 sm:py-5" style={{background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:24}}>
           {filter && (
             <div className="mb-4 flex items-center gap-2 text-sm text-white/60">
               Filter: <span className="font-bold text-white">{STATUS_FLOW.find(s => s.id === filter)?.label}</span>
@@ -561,10 +561,10 @@ const StaffDashboard = () => {
                 const isBusy = updating === o.order_id;
                 const isFinal = o.status === 'delivered' || o.status === 'cancelled';
                 return (
-                  <div key={o.order_id} style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:20,padding:"16px 20px",transition:"border-color 0.2s"}}>
-                    <div className="flex flex-wrap justify-between items-start gap-3 mb-3">
-                      <div>
-                        <div className="flex items-center gap-2 font-bold">
+                  <div key={o.order_id} className="p-4 sm:px-5" style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:20,transition:"border-color 0.2s"}}>
+                    <div className="flex justify-between items-start gap-3 mb-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2 font-bold">
                           #{o.order_id.slice(0, 8).toUpperCase()}
                           {o.is_personal_order && (
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#ff007f20] text-[#ff007f] font-bold uppercase">Personal</span>
@@ -574,15 +574,25 @@ const StaffDashboard = () => {
                           )}
                         </div>
                         <div className="text-xs text-white/40 mt-0.5">{new Date(o.created_at).toLocaleString()}</div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:26,lineHeight:1.1,color:"#ff007f",textShadow:"0 0 20px rgba(255,0,127,0.3)"}}>RM{o.total.toFixed(2)}</div>
+                        <span className="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full mt-1"
+                          style={{ background: `${meta.color}20`, color: meta.color }}>{meta.label}</span>
+                      </div>
+                    </div>
+                    <div className="min-w-0">
 
                         {/* Items ordered — this is what staff needs to prepare */}
                         {(o.items || []).length > 0 && (
                           <div className="mt-2 mb-1 space-y-1">
                             {o.items.map((it, idx) => (
-                              <div key={idx} className="text-sm text-white/90 flex items-center gap-2">
-                                <span className="text-[#39ff14] font-bold">{it.quantity}×</span>
-                                <span className="font-bold">{it.product_name || 'Unknown Product'}</span>
-                                <span className="text-white/30 text-xs">@ RM{Number(it.price).toFixed(2)}</span>
+                              <div key={idx} className="text-sm text-white/90 flex items-baseline gap-2">
+                                <span className="text-[#39ff14] font-bold shrink-0">{it.quantity}×</span>
+                                <span className="min-w-0 break-words">
+                                  <span className="font-bold">{it.product_name || 'Unknown Product'}</span>
+                                  <span className="text-white/30 text-xs whitespace-nowrap"> @ RM{Number(it.price).toFixed(2)}</span>
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -599,16 +609,10 @@ const StaffDashboard = () => {
                             <FaWhatsapp size={10} /> Message customer
                           </a>
                         )}
-                      </div>
-                      <div className="text-right">
-                        <div style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,color:"#ff007f",textShadow:"0 0 20px rgba(255,0,127,0.3)"}}>RM{o.total.toFixed(2)}</div>
-                        <span className="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full mt-1"
-                          style={{ background: `${meta.color}20`, color: meta.color }}>{meta.label}</span>
-                      </div>
                     </div>
-                    {o.shipping_address && <div className="text-xs text-white/30 mb-3 truncate">{o.shipping_address}</div>}
+                    {o.shipping_address && <div className="text-xs text-white/40 mt-2 mb-3 break-words">{o.shipping_address}</div>}
                     {!isFinal && (
-                      <div className="flex flex-wrap gap-2 pt-3 border-t border-white/5">
+                      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-3 border-t border-white/5 [&>button]:justify-center [&>button]:min-h-[40px]">
                         {next && (
                           <button onClick={() => updateStatus(o.order_id, next.id)} disabled={isBusy}
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#39ff14] text-black font-black text-xs tracking-[0.02em] hover:brightness-110 transition-all disabled:opacity-50">
@@ -625,7 +629,7 @@ const StaffDashboard = () => {
                             ? <><FaSpinner size={12} className="animate-spin" /> Sending...</>
                             : notifiedIds[o.order_id]
                               ? <><FaCheck size={12} /> Notified</>
-                              : <><FaEnvelope size={12} /> Notify Customer</>
+                              : <><FaEnvelope size={12} /> Notify<span className="hidden sm:inline"> Customer</span></>
                           }
                         </button>
                         <button onClick={() => cancelOrder(o.order_id)} disabled={isBusy}
@@ -709,7 +713,7 @@ const StaffDashboard = () => {
                     s.quantity === 0 ? 'border-[#ff007f30]' : s.quantity <= 2 ? 'border-[#ffd70030]' : 'border-white/5'
                   }`}>
                   <div className="min-w-0 flex-1">
-                    <div className="font-bold truncate">{s.product_name}</div>
+                    <div className="font-bold line-clamp-2 break-words leading-snug">{s.product_name}</div>
                     <div className="text-[10px] tracking-[0.02em] text-white/40">{s.category}</div>
                     {s.quantity === 0 && <div className="text-[10px] text-[#ff007f] mt-0.5">Out of stock</div>}
                     {s.quantity > 0 && s.quantity <= 2 && <div className="text-[10px] text-[#ffd700] mt-0.5">Running low</div>}
