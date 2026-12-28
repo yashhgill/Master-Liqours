@@ -639,6 +639,31 @@ async def get_order(
 
     return await _enrich_with_staff(order, db)
 
+async def _undo_order_effects(db, order):
+    """Side effects of cancelling an order: return stock, reverse loyalty
+    points and the best-seller count. Used by staff and customer cancels."""
+    items = (await db.execute(
+        select(OrderItem).where(OrderItem.order_id == order.order_id)
+    )).scalars().all()
+    for item in items:
+        await _give_back_stock(db, order, item)
+    # Take back the loyalty points this order earned (and undo the
+    # best-seller count), so cancelled orders don't count.
+    cust = (await db.execute(select(User).where(User.user_id == order.user_id))).scalar_one_or_none()
+    if cust is not None and order.points_earned:
+        cust.points = max(0, (cust.points or 0) - int(order.points_earned))
+        if cust.points < 10000 and cust.tier == UserTier.PLATINUM:
+            cust.tier = UserTier.GOLD if cust.points >= 5000 else UserTier.REGULAR
+        elif cust.points < 5000 and cust.tier == UserTier.GOLD:
+            cust.tier = UserTier.REGULAR
+        db.add(Reward(user_id=cust.user_id, points=-int(order.points_earned), type="reversed",
+                      description=f"Order #{order.order_id[:8]} cancelled"))
+    for item in items:
+        prod = (await db.execute(select(Product).where(Product.product_id == item.product_id))).scalar_one_or_none()
+        if prod is not None:
+            prod.sales_count = max(0, (prod.sales_count or 0) - int(item.quantity or 0))
+
+
 _ALLOWED_TRANSITIONS = {
     OrderStatus.PENDING: {OrderStatus.CONFIRMED, OrderStatus.CANCELLED},
     OrderStatus.CONFIRMED: {OrderStatus.PREPARING, OrderStatus.CANCELLED},
@@ -693,26 +718,7 @@ async def update_order_status(
     # otherwise cancelling the order for the last bottle would lose it.
     # Products with no shared row were pre-orders (nothing was deducted).
     if new_status_enum.value == 'cancelled' and order.status.value not in ('cancelled', 'delivered'):
-        items = (await db.execute(
-            select(OrderItem).where(OrderItem.order_id == order.order_id)
-        )).scalars().all()
-        for item in items:
-            await _give_back_stock(db, order, item)
-        # Take back the loyalty points this order earned (and undo the
-        # best-seller count), so cancelled orders don't count.
-        cust = (await db.execute(select(User).where(User.user_id == order.user_id))).scalar_one_or_none()
-        if cust is not None and order.points_earned:
-            cust.points = max(0, (cust.points or 0) - int(order.points_earned))
-            if cust.points < 10000 and cust.tier == UserTier.PLATINUM:
-                cust.tier = UserTier.GOLD if cust.points >= 5000 else UserTier.REGULAR
-            elif cust.points < 5000 and cust.tier == UserTier.GOLD:
-                cust.tier = UserTier.REGULAR
-            db.add(Reward(user_id=cust.user_id, points=-int(order.points_earned), type="reversed",
-                          description=f"Order #{order.order_id[:8]} cancelled"))
-        for item in items:
-            prod = (await db.execute(select(Product).where(Product.product_id == item.product_id))).scalar_one_or_none()
-            if prod is not None:
-                prod.sales_count = max(0, (prod.sales_count or 0) - int(item.quantity or 0))
+        await _undo_order_effects(db, order)
 
     order.status = new_status_enum
     await db.commit()
@@ -729,3 +735,46 @@ async def update_order_status(
         fire_and_forget(send_sms, customer.phone, status_message(new_status, order.order_id, staff_name))
 
     return {"message": "Status updated", "status": new_status, "order_id": order_id}
+
+
+@router.post("/{order_id}/cancel")
+async def cancel_my_order(
+    order_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """A customer cancels their own order. Only while it is still pending:
+    once staff confirm it, the customer has to contact them instead."""
+    # Lock the row so a customer cancel and a staff confirm can't both win.
+    order = (await db.execute(select(Order).where(Order.order_id == order_id).with_for_update())).scalar_one_or_none()
+    if not order or order.user_id != user.user_id:
+        raise HTTPException(status_code=404, detail="Order not found")
+    if order.status == OrderStatus.CANCELLED:
+        return {"message": "Order already cancelled", "status": "cancelled", "order_id": order_id}
+    if order.status != OrderStatus.PENDING:
+        raise HTTPException(
+            status_code=400,
+            detail="This order has already been confirmed, so it can't be cancelled here. Please message your staff on WhatsApp.",
+        )
+
+    await _undo_order_effects(db, order)
+    order.status = OrderStatus.CANCELLED
+    await db.commit()
+
+    staff_email = None
+    if order.staff_id:
+        st = (await db.execute(select(Staff).where(Staff.staff_id == order.staff_id))).scalar_one_or_none()
+        if st:
+            staff_email = st.email
+    try:
+        await notify_staff_or_admins(
+            db,
+            title="Order cancelled by customer",
+            body=f"#{order.order_id[:8].upper()} (RM{order.total:.2f}) was cancelled by {order.customer_name or 'the customer'}.",
+            staff_user_email=staff_email,
+            url="/staff",
+        )
+    except Exception:
+        pass
+
+    return {"message": "Order cancelled", "status": "cancelled", "order_id": order_id}

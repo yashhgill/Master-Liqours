@@ -36,6 +36,8 @@ const OrderDetail = () => {
   const [review, setReview] = useState({ rating: 0, comment: '' });
   const [reviewSent, setReviewSent] = useState(false);
   const [reviewLoading, setReviewLoading] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => { load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -46,6 +48,19 @@ const OrderDetail = () => {
       setOrder(res.data);
     } catch (e) { setError(e.response?.data?.detail || 'Order tak jumpa boss'); }
     finally { setLoading(false); }
+  };
+
+  const cancelOrder = async () => {
+    setCancelling(true);
+    try {
+      await axios.post(`${API}/orders/${id}/cancel`, {}, { withCredentials: true });
+      setOrder(o => ({ ...o, status: 'cancelled' }));
+      setConfirmCancel(false);
+      toast('Your order has been cancelled', 'success');
+    } catch (e) {
+      toast(e.response?.data?.detail || 'Could not cancel this order', 'error');
+      load();
+    } finally { setCancelling(false); }
   };
 
   const submitReview = async () => {
@@ -90,6 +105,8 @@ const OrderDetail = () => {
   };
   const currentStep = STATUS_STEPS.findIndex(s => s.key === order.status);
   const isCancelled = order.status === 'cancelled';
+  const isOwnOrder = !!user && order.user_id === user.user_id;
+  const canCancel = isOwnOrder && order.status === 'pending';
   const phone = (order.staff_whatsapp || bossWa || '').replace(/\D/g, '');
   const staffName = order.staff_name || 'Masterliqours';
   const itemsList = (order.items || []).map(it => `${it.quantity}x ${it.product_name || 'Item'}`).join(', ');
@@ -122,6 +139,32 @@ const OrderDetail = () => {
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12, padding: '7px 16px', background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.3)', borderRadius: 50, color: '#ffd700', fontSize: 12, fontWeight: 700, textDecoration: 'none', letterSpacing: '0.05em' }}>
             View receipt
           </Link>
+          {canCancel && !confirmCancel && (
+            <button onClick={() => setConfirmCancel(true)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 12, marginLeft: 8, padding: '7px 16px', background: 'transparent', border: '1px solid rgba(255,0,127,0.4)', borderRadius: 50, color: '#ff007f', fontSize: 12, fontWeight: 700, letterSpacing: '0.05em', cursor: 'pointer' }}>
+              Cancel order
+            </button>
+          )}
+          {canCancel && confirmCancel && (
+            <div style={{ marginTop: 12, padding: '12px 14px', borderRadius: 14, border: '1px solid rgba(255,0,127,0.35)', background: 'rgba(255,0,127,0.06)', maxWidth: 360 }}>
+              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.85)', marginBottom: 10 }}>Cancel this order? This can't be undone.</div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button onClick={cancelOrder} disabled={cancelling}
+                  style={{ padding: '7px 16px', background: '#ff007f', border: 'none', borderRadius: 50, color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: cancelling ? 0.6 : 1 }}>
+                  {cancelling ? 'Cancelling…' : 'Yes, cancel it'}
+                </button>
+                <button onClick={() => setConfirmCancel(false)} disabled={cancelling}
+                  style={{ padding: '7px 16px', background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 50, color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
+                  Keep order
+                </button>
+              </div>
+            </div>
+          )}
+          {isOwnOrder && ['confirmed', 'preparing'].includes(order.status) && (
+            <div style={{ marginTop: 10, fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>
+              Need to cancel? Your order is already being handled, so please message {staffName} on WhatsApp.
+            </div>
+          )}
         </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border"
           style={{ borderColor: `${meta.color}66`, color: meta.color, background: `${meta.color}10` }}>
